@@ -1,0 +1,6 @@
+[submodule "atomgpt"]
+	path = atomgpt
+	url = git@github.com:atomgptlab/atomgpt
+[submodule "atombench"]
+	path = atombench
+	url = git@github.com:atomgptlab/atombench
