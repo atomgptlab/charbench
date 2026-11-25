@@ -1,2 +1,24 @@
-# Manuscript (Overleaf repo)
+# Manuscript (Overleaf repo, before it became a submodule)
 6ad6657e0568859d661b5584/
+
+# Dataset binary files
+datasets/hugging_face_source/*/*.arrow
+datasets/hugging_face_source/*/train/
+datasets/hugging_face_source/*/test/
+datasets/hugging_face_source/*/val/
+datasets/hugging_face_source/*/dataset_dict.json
+datasets/hugging_face_source/*/dataset_info.json
+datasets/hugging_face_source/*/state.json
+
+# Model training outputs
+results/figure_3_ccrmsd_all_models_7_modalities/qwen3/
+results/ir-smoke-test/
+
+# Slurm logs
+*.out
+
+# Python
+__pycache__/
+
+# Local paths
+kamals_source_paths.txt
