@@ -10,6 +10,11 @@ datasets/hugging_face_source/*/dataset_dict.json
 datasets/hugging_face_source/*/dataset_info.json
 datasets/hugging_face_source/*/state.json
 
+# Crystal-pattern pair datasets: built by make_crystal_pattern_pairs.py, too large for git
+datasets/crystal_pattern_pairs/*.json
+datasets/crystal_pattern_pairs/cache/
+datasets/crystal_pattern_pairs/trial/
+
 # Model training outputs
 results/figure_3_ccrmsd_all_models_7_modalities/qwen3/
 results/ir-smoke-test/

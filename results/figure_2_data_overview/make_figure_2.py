@@ -1,16 +1,19 @@
-"""Figure 2: one example signal and one whole-dataset heat map for every modality.
+"""Figure 2: one example signal and the whole dataset, for every modality.
 
-Reads   the four full-spectrum files listed in SPECTRA      IR, Raman, INS, UV-Vis
-        ../../datasets/hugging_face_source/nqrgpt_dft_nosg             NQR prompts
-        ../../datasets/hugging_face_source/microscopygpt_jarvisdft_2d  STEM images
+Reads   ../../datasets/crystal_pattern_pairs/<modality>.json   the seven dataset files
+        (built by datasets/crystal_pattern_pairs/make_crystal_pattern_pairs.py)
 Writes  figure_2_data.json                         the numbers behind every panel
         figure_2_data_overview.pdf and .png        the figure
         ../../paper/figures/fig_data_overview.pdf  the copy that main.tex includes
 
-A panel with nothing to plot yet is drawn as an empty box that says "No data".
+Top row     one example signal per modality.
+Bottom row  the whole dataset: a heat map for the binned signals (IR, Raman, INS, UV-Vis, XRD),
+            a histogram of all line frequencies for NQR, and the mean image for STEM.
 
 Run:    conda activate atomgpt && python make_figure_2.py
 """
+import base64
+import io
 import json
 import re
 import shutil
@@ -22,10 +25,10 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
-from datasets import load_from_disk
+from PIL import Image
 
 HERE = Path(__file__).resolve().parent
-HUGGING_FACE = HERE.parent.parent / "datasets" / "hugging_face_source"
+DATASETS = HERE.parent.parent / "datasets" / "crystal_pattern_pairs"
 PAPER_COPY = HERE.parent.parent / "paper" / "figures" / "fig_data_overview.pdf"
 
 # One column per modality, in the order of the dataset table in the paper.
@@ -39,97 +42,110 @@ MODALITIES = [
     ("stem", "STEM"),
 ]
 
-# Full-spectrum files: a list with one record per material, {jid, atoms, <spectrum>}.
-# modality: (file, name of the spectrum field, first x value, last x value, unit of the x-axis)
-SPECTRA = {
-    "ir": ("/data/kchoudh2/extra_smooth/prebuilt/ir_id_prop.json", "target", 0, 2000, "cm$^{-1}$"),
-    "raman": ("/data/kchoudh2/extra_smooth/prebuilt/raman_id_prop.json", "target", 50, 1000, "cm$^{-1}$"),
-    "ins": ("/data/kchoudh2/work/alignn2026/datasets_build/ins_elasticdb.json", "ins_dos", 0, 1000, "cm$^{-1}$"),
-    "uvvis": ("/data/kchoudh2/extra_smooth/prebuilt/diel_id_prop.json", "target", 0, 15, "eV"),
-}
-NQR_DATASET = HUGGING_FACE / "nqrgpt_dft_nosg"
-STEM_DATASET = HUGGING_FACE / "microscopygpt_jarvisdft_2d"
+# The modalities whose signal is a list of numbers on a fixed x-axis.
+BINNED = ["ir", "raman", "ins", "uvvis", "xrd"]
 
-# The heat map of a spectral dataset splits the intensity axis (0 to 1) into this many levels.
+# How the figure writes the x-axis unit that a dataset file names in metadata.pattern.x_unit.
+UNIT_LABELS = {"cm^-1": "cm$^{-1}$", "eV": "eV", "degrees 2-theta": r"2$\theta$ (deg)"}
+
+# The heat map of a binned dataset splits the intensity axis (0 to 1) into this many levels.
 INTENSITY_LEVELS = 60
 
-
-def load_spectra(path, field):
-    """Return the material ids and their spectra, each spectrum scaled so its largest value is 1."""
-    records = json.loads(Path(path).read_text())
-    ids = [record["jid"] for record in records]
-    spectra = np.array([record[field] for record in records], dtype=float)
-    spectra = np.clip(spectra, 0, None)  # UV-Vis has some small negative values
-    largest = spectra.max(axis=1, keepdims=True)
-    largest[largest == 0] = 1  # a spectrum that is zero everywhere stays zero
-    return ids, spectra / largest
+# The NQR histogram has this many bins, evenly spaced on a logarithmic frequency axis.
+NQR_BINS = 50
 
 
-def count_intensities(spectra):
-    """For every spectral bin, count the materials at each intensity level."""
+def load(modality):
+    """Return the metadata and the records of one dataset file."""
+    dataset = json.loads((DATASETS / f"{modality}.json").read_text())
+    return dataset["metadata"], dataset["records"]
+
+
+def count_intensities(signals):
+    """For every bin of the x-axis, count the materials at each intensity level."""
     edges = np.linspace(0, 1, INTENSITY_LEVELS + 1)
-    counts = np.zeros((INTENSITY_LEVELS, spectra.shape[1]), dtype=int)
-    for spectral_bin in range(spectra.shape[1]):
-        counts[:, spectral_bin], _ = np.histogram(spectra[:, spectral_bin], bins=edges)
+    counts = np.zeros((INTENSITY_LEVELS, signals.shape[1]), dtype=int)
+    for x_bin in range(signals.shape[1]):
+        counts[:, x_bin], _ = np.histogram(signals[:, x_bin], bins=edges)
     return counts
 
 
-def spectrum_panels(modality):
-    """Example spectrum and heat-map numbers of one spectral modality."""
-    path, field, x_first, x_last, _ = SPECTRA[modality]
-    ids, spectra = load_spectra(path, field)
+def binned_panels(modality):
+    """Example signal and heat-map numbers of a modality whose signal is binned."""
+    metadata, records = load(modality)
+    records = [record for record in records if record["pattern"] is not None]
+    x_range = [metadata["pattern"]["x_min"], metadata["pattern"]["x_max"]]
 
-    # The example is the first spectrum with at least 3 bins above 5% of its maximum.
-    bins_above = (spectra > 0.05).sum(axis=1)
+    # Every signal is clipped at 0 (UV-Vis has small negative values) and scaled to a largest value of 1.
+    signals = np.clip(np.array([record["pattern"] for record in records], dtype=float), 0, None)
+    largest = signals.max(axis=1, keepdims=True)
+    largest[largest == 0] = 1  # a signal that is zero everywhere stays zero
+    signals = signals / largest
+
+    # The example is the first signal with at least 3 bins above 5% of its maximum.
+    bins_above = (signals > 0.05).sum(axis=1)
     example = int(np.argmax(bins_above >= 3))
 
     return {
         "example": {
-            "id": ids[example],
-            "x_range": [x_first, x_last],
-            "intensity": np.round(spectra[example], 4).tolist(),
+            "id": records[example]["id"],
+            "x_range": x_range,
+            "intensity": np.round(signals[example], 4).tolist(),
         },
-        "heat_map": {
-            "n_materials": len(ids),
-            "x_range": [x_first, x_last],
-            "counts": count_intensities(spectra).tolist(),
-            "mean_spectrum": np.round(spectra.mean(axis=0), 4).tolist(),
+        "dataset": {
+            "n_materials": len(records),
+            "x_range": x_range,
+            "x_unit": metadata["pattern"]["x_unit"],
+            "counts": count_intensities(signals).tolist(),
+            "mean_signal": np.round(signals.mean(axis=0), 4).tolist(),
         },
     }
 
 
 def nqr_panels():
-    """Example NQR line list. NQR has no binned spectrum, so it has no heat map yet."""
-    for row in load_from_disk(str(NQR_DATASET))["test"]:
-        lines = re.findall(r"([\d.]+) MHz \(([A-Za-z]+)\)", row["input"])
-        if len(lines) >= 3:  # the example is the first test prompt with at least 3 lines
-            example = {
-                "id": row["id"],
-                "lines": [[float(frequency), element] for frequency, element in lines],
-            }
-            return {"example": example, "heat_map": None}
+    """Example NQR line list, and the histogram of the line frequencies of the whole dataset."""
+    _, records = load("nqr")
 
+    # The example is the first test material with at least 3 lines.
+    for record in records:
+        if record["split"] == "test" and len(record["pattern"]) >= 3:
+            lines = [[round(line["frequency_MHz"], 1), line["element"]] for line in record["pattern"]]
+            example = {"id": record["id"], "lines": lines}
+            break
 
-def stem_panels():
-    """Example STEM image, and the mean of all STEM images as the heat map."""
-    dataset = load_from_disk(str(STEM_DATASET))
-    example = None
-    total = np.zeros((256, 256))
-    n_images = 0
-    for split in ["train", "test"]:
-        for row in dataset[split]:
-            image = np.asarray(row["image"])
-            assert image.shape == (256, 256), f"{row['id']} has shape {image.shape}"
-            if example is None:  # the example is the first image
-                example = {"id": row["id"], "image": image.tolist()}
-            total += image / 255  # pixel values run from 0 to 255
-            n_images += 1
-    mean_image = total / n_images
+    frequencies = np.array([line["frequency_MHz"] for record in records for line in record["pattern"]])
+    edges = np.logspace(np.log10(frequencies.min()), np.log10(frequencies.max()), NQR_BINS + 1)
+    counts, _ = np.histogram(frequencies, bins=edges)
 
     return {
         "example": example,
-        "heat_map": {
-            "n_images": n_images,
+        "dataset": {
+            "n_materials": len(records),
+            "n_lines": len(frequencies),
+            "bin_edges_MHz": [float(f"{edge:.4g}") for edge in edges],
+            "counts": counts.tolist(),
+        },
+    }
+
+
+def stem_panels():
+    """Example STEM image, and the mean of all STEM images."""
+    _, records = load("stem")
+    example = None
+    total = np.zeros((256, 256))
+    for record in records:
+        # The image is stored as a PNG file written as base64 text.
+        image = np.asarray(Image.open(io.BytesIO(base64.b64decode(record["pattern"]))))
+        assert image.shape == (256, 256), f"{record['id']} has shape {image.shape}"
+        if example is None:  # the example is the first image
+            example = {"id": record["id"], "image": image.tolist()}
+        total += image / 255  # pixel values run from 0 to 255
+    mean_image = total / len(records)
+
+    return {
+        "example": example,
+        "dataset": {
+            "n_images": len(records),
             "min": round(float(mean_image.min()), 4),
             "max": round(float(mean_image.max()), 4),
             "mean_image": np.round(mean_image, 4).tolist(),
@@ -138,10 +154,9 @@ def stem_panels():
 
 
 def collect_panels():
-    """Return, for every modality, the numbers of its example panel and its heat-map panel."""
-    panels = {modality: spectrum_panels(modality) for modality in SPECTRA}
+    """Return, for every modality, the numbers of its example panel and of its whole-dataset panel."""
+    panels = {modality: binned_panels(modality) for modality in BINNED}
     panels["nqr"] = nqr_panels()
-    panels["xrd"] = {"example": None, "heat_map": None}  # no full XRD pattern is stored anywhere
     panels["stem"] = stem_panels()
     return panels
 
@@ -151,19 +166,15 @@ def save_data(panels):
         "_meta": {
             "generated": str(date.today()),
             "made_by": "results/figure_2_data_overview/make_figure_2.py",
-            "read_from": {
-                **{modality: path for modality, (path, *_) in SPECTRA.items()},
-                "nqr": "datasets/hugging_face_source/nqrgpt_dft_nosg, test split",
-                "stem": "datasets/hugging_face_source/microscopygpt_jarvisdft_2d, train and test splits",
-            },
-            "null": "a panel that is null has no data and is drawn as an empty box that says No data",
-            "spectra": "every spectrum is clipped at 0 and divided by its largest value",
-            "spectrum_example": "first spectrum with at least 3 bins above 0.05",
-            "spectrum_counts": f"counts has {INTENSITY_LEVELS} rows, one per intensity level from 0 to 1, "
-            "and one column per spectral bin; each entry is a number of materials; "
+            "read_from": "datasets/crystal_pattern_pairs/<modality>.json, all records of every file",
+            "binned_signals": "ir, raman, ins, uvvis and xrd: every signal is clipped at 0 and divided by its largest value",
+            "binned_example": "first signal with at least 3 bins above 0.05",
+            "binned_counts": f"counts has {INTENSITY_LEVELS} rows, one per intensity level from 0 to 1, "
+            "and one column per bin of the x-axis; each entry is a number of materials; "
             "the figure colours log10 of counts + 1",
-            "nqr_example": "first test prompt with at least 3 lines; each line is frequency in MHz, element",
-            "stem_example": "first image of the train split; pixel values 0 to 255",
+            "nqr_example": "first test material with at least 3 lines; each line is frequency in MHz, element",
+            "nqr_dataset": f"histogram of the frequencies of all lines, {NQR_BINS} bins evenly spaced in log10 of the frequency",
+            "stem_example": "first image of the file; pixel values 0 to 255",
             "stem_mean_image": "mean over all images of pixel value / 255; "
             "the figure's colour scale runs from min to max",
         },
@@ -179,16 +190,8 @@ def save_data(panels):
     (HERE / "figure_2_data.json").write_text(text + "\n")
 
 
-def draw_no_data(ax):
-    ax.text(0.5, 0.5, "No data", transform=ax.transAxes, ha="center", va="center", color="0.5")
-    ax.set_xticks([])
-    ax.set_yticks([])
-
-
 def draw_example(ax, modality, example):
-    if example is None:
-        draw_no_data(ax)
-    elif modality == "nqr":
+    if modality == "nqr":
         frequencies = [frequency for frequency, _ in example["lines"]]
         for number, (frequency, element) in enumerate(example["lines"]):
             ax.vlines(frequency, 0, 1, color="0.15", linewidth=0.8)
@@ -204,38 +207,48 @@ def draw_example(ax, modality, example):
         ax.imshow(example["image"], cmap="gray", vmin=0, vmax=255)
         ax.set_xticks([])
         ax.set_yticks([])
-    else:  # a spectrum
+    else:  # a binned signal
         x_first, x_last = example["x_range"]
-        intensity = example["intensity"]
+        intensity = np.array(example["intensity"])
         x = np.linspace(x_first, x_last, len(intensity))
-        ax.plot(x, intensity, color="0.15", linewidth=0.6)
-        ax.fill_between(x, intensity, color="0.15", alpha=0.15, linewidth=0)
+        if modality == "xrd":  # a simulated pattern is a set of sharp peaks, drawn as sticks
+            peaks = intensity > 0
+            ax.vlines(x[peaks], 0, intensity[peaks], color="0.15", linewidth=0.6)
+        else:
+            ax.plot(x, intensity, color="0.15", linewidth=0.6)
+            ax.fill_between(x, intensity, color="0.15", alpha=0.15, linewidth=0)
         ax.set_xlim(x_first, x_last)
         ax.set_ylim(0, 1.05)
         ax.set_yticks([])
         ax.tick_params(labelbottom=False)  # same x-axis as the heat map below
 
 
-def draw_heat_map(ax, modality, heat_map):
-    if heat_map is None:
-        draw_no_data(ax)
+def draw_dataset(ax, modality, dataset):
+    if modality == "nqr":
+        ax.stairs(dataset["counts"], dataset["bin_edges_MHz"], fill=True, color="0.15")
+        ax.set_xscale("log")
+        ax.set_xlim(dataset["bin_edges_MHz"][0], dataset["bin_edges_MHz"][-1])
+        ax.set_xticks([1e-2, 1e0, 1e2, 1e4])
+        ax.minorticks_off()
+        ax.set_yticks([])
+        ax.set_xlabel("MHz")
     elif modality == "stem":
-        ax.imshow(heat_map["mean_image"], cmap="magma", vmin=heat_map["min"], vmax=heat_map["max"])
+        ax.imshow(dataset["mean_image"], cmap="magma", vmin=dataset["min"], vmax=dataset["max"])
         ax.set_xticks([])
         ax.set_yticks([])
-    else:  # a spectral dataset
-        x_first, x_last = heat_map["x_range"]
-        mean_spectrum = heat_map["mean_spectrum"]
+    else:  # a binned dataset
+        x_first, x_last = dataset["x_range"]
+        mean_signal = dataset["mean_signal"]
         ax.imshow(
-            np.log10(np.array(heat_map["counts"]) + 1),
+            np.log10(np.array(dataset["counts"]) + 1),
             origin="lower",
             aspect="auto",
             extent=[x_first, x_last, 0, 1],
             cmap="magma",
         )
-        ax.plot(np.linspace(x_first, x_last, len(mean_spectrum)), mean_spectrum, color="#7fe0d0", linewidth=0.6)
+        ax.plot(np.linspace(x_first, x_last, len(mean_signal)), mean_signal, color="#7fe0d0", linewidth=0.6)
         ax.set_yticks([])
-        ax.set_xlabel(SPECTRA[modality][4])
+        ax.set_xlabel(UNIT_LABELS[dataset["x_unit"]])
 
 
 def plot(panels):
@@ -246,7 +259,7 @@ def plot(panels):
     for column, (modality, title) in enumerate(MODALITIES):
         axes[0, column].set_title(title)
         draw_example(axes[0, column], modality, panels[modality]["example"])
-        draw_heat_map(axes[1, column], modality, panels[modality]["heat_map"])
+        draw_dataset(axes[1, column], modality, panels[modality]["dataset"])
     for ax in axes.ravel():
         ax.tick_params(length=2, labelsize=5)
 
@@ -264,6 +277,7 @@ if __name__ == "__main__":
     save_data(panels)
     plot(panels)
     for modality, _ in MODALITIES:
-        drawn = [name for name in ["example", "heat_map"] if panels[modality][name] is not None]
-        print(f"{modality:6s} drawn: {', '.join(drawn) or 'nothing (No data)'}")
+        dataset = panels[modality]["dataset"]
+        size = dataset.get("n_materials", dataset.get("n_images"))
+        print(f"{modality:6s} example {panels[modality]['example']['id']}, whole dataset {size}")
     print(f"written to {HERE} and {PAPER_COPY}")
