@@ -1,6 +1,6 @@
-"""Build the seven crystal-pattern pair datasets of CharacterizationBench.
+"""Build the eight crystal-pattern pair datasets of CharacterizationBench.
 
-Writes  ir.json  uvvis.json  ins.json  raman.json  nqr.json  stem.json  xrd.json
+Writes  ir.json  uvvis.json  ins.json  edos.json  raman.json  nqr.json  stem.json  xrd.json
         next to this script. Each file is {"metadata": {...}, "records": [...]}:
         the metadata is indented, and every record sits on one line.
         A record is one material: its ids, formula, split, crystal structure and pattern.
@@ -308,6 +308,47 @@ STATIC = {
             "NOT PUBLIC: the spectra are read from a file on the cluster. A copy is kept in cache/cluster_only/.",
             "Kamal's notes call these spectra a phonon-density-of-states stand-in for INS, not a neutron-weighted spectrum.",
             "The bin positions come from Kamal's notes, not from the file.",
+        ],
+        "record_fields": COMMON_FIELDS,
+    },
+    "edos": {
+        "modality_name": "Electronic density of states",
+        "ids": "id and jarvis_id are both the JARVIS-DFT 3D id.",
+        "structure": {"field": "atoms", "format": JARVIS_ATOMS, "source": "the edos_pdos database itself"},
+        "pattern": {
+            "kind": "binned spectrum",
+            "quantity": "electronic total density of states (spin-up), interpolated",
+            "x_unit": "eV",
+            "x_min": -5,
+            "x_max": 10,
+            "n_bins": 300,
+            "broadening": "interpolated onto a uniform grid (as in the source)",
+            "normalisation": "none",
+            "stored_as": "list of 300 numbers, exactly as in the source",
+        },
+        "splits_source": "Hugging Face knc6/edosgpt_dft (train, val and test)",
+        "paper_table": {"total": 55659, "train": None, "val": None, "test": None},
+        "papers": [
+            paper(
+                "origin of the calculated data (high-throughput DFT electronic band structures)",
+                "Convergence and machine learning predictions of Monkhorst-Pack k-points and plane-wave "
+                "cut-off in high-throughput DFT calculations",
+                "Choudhary, Garrity, Jiang, Pachter, Tavazza",
+                "npj Computational Materials 6, 198 (2020)",
+                "10.1038/s41524-020-00440-1",
+                None,
+            ),
+            ALIGNN2,
+        ],
+        "lineage": [
+            {"step": 1, "what": "High-throughput DFT calculations of JARVIS-DFT give the electronic band structure and density of states of every material.", "access": "public", "basis": "the 2020 paper"},
+            {"step": 2, "what": "JARVIS publishes the interpolated spin-up total electronic DOS (300 bins, -5 to 10 eV) as the field edos_up of the 'edos_pdos' database.", "where": "figshare doi:10.6084/m9.figshare.14745327", "access": "public", "basis": "jarvis-tools database list"},
+            {"step": 3, "what": "This script reads that database and adds the split of every material from the Hugging Face dataset.", "access": "public", "basis": "this script"},
+        ],
+        "non_public_inputs": [],
+        "caveats": [
+            "The energy range (-5 to 10 eV) comes from Kamal Choudhary's VLM build script, not from the database metadata.",
+            "The Hugging Face dataset knc6/edosgpt_dft has 88,852 records, far more than the 55,659 in the JARVIS edos_pdos database. The discrepancy has not been investigated.",
         ],
         "record_fields": COMMON_FIELDS,
     },
@@ -723,6 +764,29 @@ def build_ins(limit, workers):
     return records, files, checks
 
 
+def build_edos(limit, workers):
+    source = data("edos_pdos")  # list of {jid, atoms, edos_up, pdos_elast}
+    splits = split_of_each_id("knc6/edosgpt_dft")
+
+    records = []
+    for entry in source[:limit]:
+        records.append({
+            "id": entry["jid"],
+            "jarvis_id": entry["jid"],
+            "formula": formula_of(entry["atoms"]),
+            "split": splits.get(entry["jid"]),
+            "atoms": entry["atoms"],
+            "pattern": entry["edos_up"],
+        })
+
+    files = [describe_jarvis_file("edos_pdos"), describe_hugging_face("knc6/edosgpt_dft")]
+    checks = {
+        "n_split_ids_missing_from_the_source": len(set(splits) - {entry["jid"] for entry in source}),
+        "n_hf_split_records": len(splits),
+    }
+    return records, files, checks
+
+
 def nqr_lines(efg):
     """NQR lines [(element, frequency in MHz)] from the electric field gradient tensors of one material.
 
@@ -937,6 +1001,7 @@ BUILDERS = {
     "ir": build_ir,
     "uvvis": build_uvvis,
     "ins": build_ins,
+    "edos": build_edos,
     "raman": build_raman,
     "nqr": build_nqr,
     "stem": build_stem,
