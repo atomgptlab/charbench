@@ -23,8 +23,6 @@ MODELS = [
     ("gemma-3", "gemma-3-1b-it-unsloth-bnb-4bit", "unsloth/gemma-3-1b-it-unsloth-bnb-4bit", 1.0, False),
     ("gemma-3", "gemma-3-4b-it-unsloth-bnb-4bit", "unsloth/gemma-3-4b-it-unsloth-bnb-4bit", 4.3, False),
     ("gemma-3", "gemma-3-12b-it-unsloth-bnb-4bit", "unsloth/gemma-3-12b-it-unsloth-bnb-4bit", 12.19, False),
-    ("gemma-3", "gemma-3-27b-it-unsloth-bnb-4bit", "unsloth/gemma-3-27b-it-unsloth-bnb-4bit", 27.43, False),
-    ("glm-4", "GLM-4-32B-0414-unsloth-bnb-4bit", "unsloth/GLM-4-32B-0414-unsloth-bnb-4bit", 32.6, False),
 ]
 
 CONFIGURATIONS = ["formula", "formula_spg", "formula_signal", "formula_signal_spg"]

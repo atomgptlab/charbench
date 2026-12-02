@@ -31,7 +31,7 @@ HF_HOME = Path("/data/ccamp104/hf_cache")
 sys.path.insert(0, str(HERE))
 from make_model_dirs import MODELS, CONFIGURATIONS, MODALITIES
 
-EFFECTIVE_BATCH = 2 * 4  # per_device_train_batch_size * gradient_accumulation_steps
+BENCHMARK_DIR = HERE / "benchmark_gpu"
 
 SBATCH = """\
 #!/bin/bash
@@ -73,11 +73,22 @@ def dataset_info(dataset_dir: Path) -> dict:
     }
 
 
+def load_benchmark_settings(model_name: str) -> dict:
+    """Read the per-model settings written by benchmark_gpu.py."""
+    path = BENCHMARK_DIR / model_name / "settings.json"
+    if not path.exists():
+        sys.exit(f"No benchmark settings for {model_name}: {path}")
+    return json.loads(path.read_text())
+
+
 def make_config(leaf: Path, repo_id: str, model_name: str, modality: str,
                 configuration: str, dataset_dir: Path, info: dict,
-                trust_remote_code: bool) -> dict:
-    steps_per_epoch = math.ceil(info["num_train"] / EFFECTIVE_BATCH)
+                trust_remote_code: bool, settings: dict) -> dict:
+    effective_batch = (settings["per_device_train_batch_size"]
+                       * settings["gradient_accumulation_steps"])
+    steps_per_epoch = math.ceil(info["num_train"] / effective_batch)
     es_steps = max(1, round(steps_per_epoch / 2))
+    warmup_steps = max(1, round(steps_per_epoch * 0.10))
 
     config = {
         "alpaca_dataset_path": str(dataset_dir),
@@ -89,13 +100,14 @@ def make_config(leaf: Path, repo_id: str, model_name: str, modality: str,
         "num_val": info["num_val"],
         "num_test": info["num_test"],
         "instruction": info["instruction"],
-        # Training hyperparameters
+        # Training hyperparameters (from GPU benchmark)
         "val_ratio": 0.0,
         "num_epochs": 50,
-        "per_device_train_batch_size": 2,
-        "gradient_accumulation_steps": 4,
-        "learning_rate": 0.0002,
-        "warmup_steps": 50,
+        "per_device_train_batch_size": settings["per_device_train_batch_size"],
+        "gradient_accumulation_steps": settings["gradient_accumulation_steps"],
+        "learning_rate": settings["learning_rate"],
+        "gen_batch_size": settings["gen_batch_size"],
+        "warmup_steps": warmup_steps,
         "lora_rank": 16,
         "lora_alpha": 16,
         "optim": "adamw_8bit",
@@ -154,14 +166,21 @@ def main() -> None:
     ap.add_argument("--dry-run", action="store_true")
     args = ap.parse_args()
 
-    counts = {"written": 0, "unchanged": 0, "kept": 0}
+    counts = {"written": 0, "unchanged": 0, "kept": 0, "finished": 0}
     kept_files = []
     info_cache = {}
+    settings_cache = {}
     leaves = 0
 
     for model_class, model_name, repo_id, _, trust_remote_code in MODELS:
         if args.model and model_class not in args.model:
             continue
+
+        # Load per-model benchmark settings once.
+        if model_name not in settings_cache:
+            settings_cache[model_name] = load_benchmark_settings(model_name)
+        settings = settings_cache[model_name]
+
         for configuration in CONFIGURATIONS:
             if args.configuration and configuration not in args.configuration:
                 continue
@@ -171,6 +190,11 @@ def main() -> None:
                 leaf = HERE / model_class / model_name / configuration / modality
                 if not leaf.is_dir():
                     print(f"  skip  {leaf.relative_to(HERE)}: directory does not exist")
+                    continue
+
+                # Skip finished runs so they keep the config they were run with.
+                if (leaf / "timing.json").exists():
+                    counts["finished"] += 1
                     continue
 
                 dataset_dir = DATASET_ROOT / modality / configuration
@@ -184,7 +208,7 @@ def main() -> None:
 
                 config = make_config(leaf, repo_id, model_name, modality,
                                      configuration, dataset_dir, info,
-                                     trust_remote_code)
+                                     trust_remote_code, settings)
                 es_steps = config["early_stopping_steps"]
                 sbatch = SBATCH.format(
                     prefix=config["prefix"], time=args.time, leaf=leaf,
@@ -211,7 +235,7 @@ def main() -> None:
                 leaves += 1
 
     verb = "Would write" if args.dry_run else "Wrote"
-    print(f"\n{leaves} directories processed")
+    print(f"\n{leaves} directories processed; {counts['finished']} finished runs skipped")
     print(f"{verb} {counts['written']} files; {counts['unchanged']} already up to date; "
           f"{counts['kept']} differ and were kept (use --force to overwrite)")
     for path in kept_files:
