@@ -1,13 +1,13 @@
 """Figure 2: one example signal and the whole dataset, for every modality.
 
-Reads   ../../datasets/crystal_pattern_pairs/<modality>.json   the seven dataset files
+Reads   ../../datasets/crystal_pattern_pairs/<modality>.json   the eight dataset files
         (built by datasets/crystal_pattern_pairs/make_crystal_pattern_pairs.py)
 Writes  figure_2_data.json                         the numbers behind every panel
         figure_2_data_overview.pdf and .png        the figure
         ../../paper/figures/fig_data_overview.pdf  the copy that main.tex includes
 
 Top row     one example signal per modality.
-Bottom row  the whole dataset: a heat map for the binned signals (IR, Raman, INS, UV-Vis, XRD),
+Bottom row  the whole dataset: a heat map for the binned signals (IR, Raman, INS, UV-Vis, eDOS, XRD),
             a histogram of all line frequencies for NQR, and the mean image for STEM.
 
 Run:    conda activate atomgpt && python make_figure_2.py
@@ -38,12 +38,13 @@ MODALITIES = [
     ("raman", "Raman"),
     ("ins", "INS"),
     ("uvvis", "UV-Vis"),
+    ("edos", "eDOS"),
     ("xrd", "XRD"),
     ("stem", "STEM"),
 ]
 
 # The modalities whose signal is a list of numbers on a fixed x-axis.
-BINNED = ["ir", "raman", "ins", "uvvis", "xrd"]
+BINNED = ["ir", "raman", "ins", "uvvis", "edos", "xrd"]
 
 # How the figure writes the x-axis unit that a dataset file names in metadata.pattern.x_unit.
 UNIT_LABELS = {"cm^-1": "cm$^{-1}$", "eV": "eV", "degrees 2-theta": r"2$\theta$ (deg)"}
@@ -167,7 +168,7 @@ def save_data(panels):
             "generated": str(date.today()),
             "made_by": "results/figure_2_data_overview/make_figure_2.py",
             "read_from": "datasets/crystal_pattern_pairs/<modality>.json, all records of every file",
-            "binned_signals": "ir, raman, ins, uvvis and xrd: every signal is clipped at 0 and divided by its largest value",
+            "binned_signals": "ir, raman, ins, uvvis, edos and xrd: every signal is clipped at 0 and divided by its largest value",
             "binned_example": "first signal with at least 3 bins above 0.05",
             "binned_counts": f"counts has {INTENSITY_LEVELS} rows, one per intensity level from 0 to 1, "
             "and one column per bin of the x-axis; each entry is a number of materials; "
@@ -253,8 +254,8 @@ def draw_dataset(ax, modality, dataset):
 
 def plot(panels):
     plt.rcParams.update({"font.size": 6, "axes.titlesize": 7, "pdf.fonttype": 42})
-    # Two rows of seven panels, as wide as the page text (6.5 in).
-    fig, axes = plt.subplots(2, 7, figsize=(6.5, 2.0))
+    # Two rows, one column per modality, as wide as the page text (6.5 in).
+    fig, axes = plt.subplots(2, len(MODALITIES), figsize=(6.5, 2.0))
 
     for column, (modality, title) in enumerate(MODALITIES):
         axes[0, column].set_title(title)
