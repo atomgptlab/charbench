@@ -38,7 +38,7 @@ SBATCH = """\
 #SBATCH --job-name=cb_{prefix}
 #SBATCH --partition=gpu
 #SBATCH --gres=gpu:1
-#SBATCH --exclude=atomgptlab03
+#SBATCH --exclude=atomgptlab03,atomgptlab05
 #SBATCH --time={time}
 #SBATCH --output={leaf}/run/%x_%j.out
 # Experiment 1: train {model} on {modality}/{configuration}

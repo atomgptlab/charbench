@@ -1,0 +1,20 @@
+{
+    "model_class": "gemma-3",
+    "model_name": "gemma-3-12b-it-unsloth-bnb-4bit",
+    "repo_id": "unsloth/gemma-3-12b-it-unsloth-bnb-4bit",
+    "per_device_train_batch_size": 1,
+    "gradient_accumulation_steps": 1,
+    "learning_rate": 7.07e-05,
+    "gen_batch_size": 32,
+    "train_examples_per_second": 0.76,
+    "train_tokens_per_second": 409.5,
+    "train_node_used_gb": 59.67,
+    "generation_tokens_per_second": 41.0,
+    "generation_node_used_gb": 82.43,
+    "max_new_tokens": 2849,
+    "dataset": "/data/ccamp104/repositories/charbench/datasets/experiment_1/edos/formula_signal_spg",
+    "node": "atomgptlab08",
+    "node_total_gb": 127.6,
+    "memory_limit_gb": 102.1,
+    "written": "2026-12-02T12:11:23-05:00"
+}

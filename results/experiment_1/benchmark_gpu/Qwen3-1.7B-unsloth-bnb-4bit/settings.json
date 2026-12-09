@@ -1,0 +1,20 @@
+{
+    "model_class": "qwen3",
+    "model_name": "Qwen3-1.7B-unsloth-bnb-4bit",
+    "repo_id": "unsloth/Qwen3-1.7B-unsloth-bnb-4bit",
+    "per_device_train_batch_size": 4,
+    "gradient_accumulation_steps": 1,
+    "learning_rate": 0.000141,
+    "gen_batch_size": 32,
+    "train_examples_per_second": 9.73,
+    "train_tokens_per_second": 4135.2,
+    "train_node_used_gb": 53.93,
+    "generation_tokens_per_second": 498.0,
+    "generation_node_used_gb": 84.08,
+    "max_new_tokens": 2849,
+    "dataset": "/data/ccamp104/repositories/charbench/datasets/experiment_1/edos/formula_signal_spg",
+    "node": "atomgptlab08",
+    "node_total_gb": 127.6,
+    "memory_limit_gb": 102.1,
+    "written": "2026-12-02T10:57:04-05:00"
+}
