@@ -27,3 +27,29 @@ __pycache__/
 
 # Local paths
 kamals_source_paths.txt
+
+# Run directories of the experiments (config.json, train.sbatch, checkpoints, predictions).
+# The scripts next to them make these; they are copied between clusters, not committed.
+results/experiment_1/qwen3/
+results/experiment_1/gemma-3/
+results/experiment_1/glm-4/
+results/experiment_1/gpt-oss/
+results/experiment_2/qwen3/
+results/experiment_2/gemma-3/
+results/experiment_3/qwen/
+results/experiment_3/llama/
+results/experiment_3/mistral/
+results/experiment_3/smoketest/
+results/experiment_3/smoketest_2026-12-06_failed/
+
+# GPU benchmark of Experiment 1: keep only the settings chosen for each model,
+# which make_train_files.py reads.
+results/experiment_1/benchmark_gpu/*/*
+!results/experiment_1/benchmark_gpu/*/settings.json
+
+# Code that AtomGPT compiles at run time
+atomgpt_compiled_cache/
+
+# Alpaca datasets made by the scripts in these folders (one folder per modality)
+datasets/experiment_1/*/
+datasets/experiment_3/*/
