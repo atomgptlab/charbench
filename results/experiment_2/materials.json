@@ -1,0 +1,86 @@
+{
+    "ir": [
+        "JVASP-48204",
+        "JVASP-9563",
+        "JVASP-53396",
+        "JVASP-39720",
+        "JVASP-37958",
+        "JVASP-52602",
+        "JVASP-8757",
+        "JVASP-2859",
+        "JVASP-34705",
+        "JVASP-29649"
+    ],
+    "raman": [
+        "mp-561877",
+        "mp-8755",
+        "mp-616218",
+        "mp-555098",
+        "mp-554015",
+        "mp-5860",
+        "mp-8645",
+        "mp-27482",
+        "mp-4558",
+        "mp-29376"
+    ],
+    "ins": [
+        "JVASP-8314",
+        "JVASP-68071",
+        "JVASP-66152",
+        "JVASP-26410",
+        "JVASP-47983",
+        "JVASP-36670",
+        "JVASP-71279",
+        "JVASP-63938",
+        "JVASP-29574",
+        "JVASP-39841"
+    ],
+    "uvvis": [
+        "JVASP-9114",
+        "JVASP-61586",
+        "JVASP-57541",
+        "JVASP-3054",
+        "JVASP-50628",
+        "JVASP-36687",
+        "JVASP-78741",
+        "JVASP-5632",
+        "JVASP-3174",
+        "JVASP-42941"
+    ],
+    "nqr": [
+        "JVASP-9159",
+        "JVASP-38648",
+        "JVASP-78432",
+        "JVASP-56942",
+        "JVASP-8500",
+        "JVASP-41441",
+        "JVASP-67370",
+        "JVASP-38343",
+        "JVASP-35817",
+        "JVASP-69328"
+    ],
+    "xrd": [
+        "JVASP-66213",
+        "JVASP-8569",
+        "JVASP-38609",
+        "JVASP-35405",
+        "JVASP-79426",
+        "JVASP-150871",
+        "JVASP-189680",
+        "JVASP-166034",
+        "JVASP-42298",
+        "JVASP-29406"
+    ],
+    "edos": [
+        "JVASP-79824",
+        "JVASP-92876",
+        "JVASP-64393",
+        "JVASP-57790",
+        "JVASP-9112",
+        "JVASP-17331",
+        "JVASP-4325",
+        "JVASP-3021",
+        "JVASP-67029",
+        "JVASP-54611"
+    ]
+}
