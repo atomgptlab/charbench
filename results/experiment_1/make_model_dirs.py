@@ -26,7 +26,9 @@ MODELS = [
 ]
 
 CONFIGURATIONS = ["formula", "formula_spg", "formula_signal", "formula_signal_spg"]
-MODALITIES = ["ir", "raman", "ins", "uvvis", "nqr", "xrd", "edos"]
+# stem is the textual STEM dataset of Experiment 3, copied to datasets/experiment_1/stem
+# by datasets/experiment_1/copy_stem_from_experiment_3.sh.
+MODALITIES = ["ir", "raman", "ins", "uvvis", "nqr", "xrd", "edos", "stem"]
 
 
 def main() -> None:

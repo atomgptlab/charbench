@@ -12,6 +12,11 @@ Create the directories first with make_model_dirs.py.
     python make_train_files.py --model qwen3      # one model class
     python make_train_files.py --force            # overwrite existing files
     python make_train_files.py --time 7-00:00:00  # longer Slurm time limit
+
+On the Skipjack cluster (only the Slurm lines and two paths differ; every
+training setting in config.json is the same on both clusters):
+
+    python make_train_files.py --cluster skipjack --modality stem --time 3-00:00:00
 """
 import argparse
 import json
@@ -24,8 +29,23 @@ REPO = HERE.parents[1]
 DATASET_ROOT = REPO / "datasets" / "experiment_1"
 ATOMGPT_REPO = REPO / "atomgpt"
 ATOMBENCH_REPO = REPO / "atombench"
-ATOMGPT_ENV = Path("/data/ccamp104/envs/atomgpt-arm")
-HF_HOME = Path("/data/ccamp104/hf_cache")
+
+# What differs between the clusters: the Slurm lines of train.sbatch, the Python
+# environment and the Hugging Face cache. --env and --hf-home replace the two paths.
+CLUSTERS = {
+    "agpthpc": {
+        "slurm_lines": ["--partition=gpu", "--gres=gpu:1",
+                        "--exclude=atomgptlab03,atomgptlab05"],
+        "env": "/data/ccamp104/envs/atomgpt-arm",
+        "hf_home": "/data/ccamp104/hf_cache",
+    },
+    "skipjack": {
+        "slurm_lines": ["--partition=h100", "--gres=gpu:1",
+                        "--account=kchoudh2", "--qos=scavenger"],
+        "env": "/weka/scratch/jhu/kchoudh2/ccamp104/envs/atomgpt-x86",
+        "hf_home": "/weka/scratch/jhu/kchoudh2/ccamp104/hf_cache",
+    },
+}
 
 # The model list lives in make_model_dirs.py; import it.
 sys.path.insert(0, str(HERE))
@@ -36,9 +56,7 @@ BENCHMARK_DIR = HERE / "benchmark_gpu"
 SBATCH = """\
 #!/bin/bash
 #SBATCH --job-name=cb_{prefix}
-#SBATCH --partition=gpu
-#SBATCH --gres=gpu:1
-#SBATCH --exclude=atomgptlab03,atomgptlab05
+{slurm_lines}
 #SBATCH --time={time}
 #SBATCH --output={leaf}/run/%x_%j.out
 # Experiment 1: train {model} on {modality}/{configuration}
@@ -159,12 +177,26 @@ def main() -> None:
                     help="only this configuration (repeatable)")
     ap.add_argument("--modality", action="append", metavar="NAME",
                     help="only this modality (repeatable)")
+    ap.add_argument("--cluster", choices=list(CLUSTERS), default="agpthpc",
+                    help="which cluster the jobs run on (default: %(default)s)")
+    ap.add_argument("--env", metavar="PATH",
+                    help="Python environment (default: the cluster's)")
+    ap.add_argument("--hf-home", metavar="PATH",
+                    help="Hugging Face cache (default: the cluster's)")
+    ap.add_argument("--sbatch-line", action="append", default=[], metavar="OPTION",
+                    help="one more #SBATCH line, for example --mem=64G (repeatable)")
     ap.add_argument("--time", default="23:59:00",
                     help="Slurm time limit (default: %(default)s)")
     ap.add_argument("--force", action="store_true",
                     help="overwrite existing files whose content differs")
     ap.add_argument("--dry-run", action="store_true")
     args = ap.parse_args()
+
+    cluster = CLUSTERS[args.cluster]
+    slurm_lines = "\n".join(f"#SBATCH {option}"
+                            for option in cluster["slurm_lines"] + args.sbatch_line)
+    env = Path(args.env or cluster["env"])
+    hf_home = Path(args.hf_home or cluster["hf_home"])
 
     counts = {"written": 0, "unchanged": 0, "kept": 0, "finished": 0}
     kept_files = []
@@ -211,15 +243,16 @@ def main() -> None:
                                      trust_remote_code, settings)
                 es_steps = config["early_stopping_steps"]
                 sbatch = SBATCH.format(
-                    prefix=config["prefix"], time=args.time, leaf=leaf,
+                    prefix=config["prefix"], slurm_lines=slurm_lines,
+                    time=args.time, leaf=leaf,
                     model=repo_id, modality=modality, configuration=configuration,
                     num_train=info["num_train"], num_val=info["num_val"],
                     num_test=info["num_test"], es_steps=es_steps,
                     patience=config["early_stopping_patience"],
                     num_val_check=config["early_stopping_num_val"],
-                    dataset_dir=dataset_dir, hf_home=HF_HOME,
+                    dataset_dir=dataset_dir, hf_home=hf_home,
                     atomgpt_repo=ATOMGPT_REPO, atombench_repo=ATOMBENCH_REPO,
-                    env=ATOMGPT_ENV,
+                    env=env,
                 )
                 files = {
                     "config.json": json.dumps(config, indent=4) + "\n",
