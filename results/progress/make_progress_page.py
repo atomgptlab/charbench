@@ -63,6 +63,48 @@ METRICS = [
     "aligned.sinkhorn.mean", "aligned.matched_fraction.mean",
     "XRD.wasserstein.mean", "XRD.rwp.mean",
 ]
+# The four hypotheses of the manuscript and what the results say about each. This
+# text is a summary of the results section of paper/main.tex. The script does not
+# recompute these numbers: update the text here when the manuscript changes.
+HYPOTHESES = [
+    "## Hypotheses and results so far",
+    "",
+    "A summary of the results section of the manuscript (`paper/main.tex`). The numbers are the "
+    "manuscript's and are not recomputed when this page is rewritten. CSP is crystal structure "
+    "prediction, and ccRMSD is the root mean square over the test set of the average minimum "
+    "distance between the predicted and the target crystal.",
+    "",
+    "| | question | hypothesis | result so far |",
+    "|---|---|---|---|",
+    "| 1 | Is a textual or a visual encoding of the characterization signal better for CSP? (EXP2) "
+    "| Textual inputs improve reconstruction. "
+    "| Holds for STEM and not for XRD. For Pixtral-12B the image gives a lower ccRMSD than the text "
+    "for XRD (1.24 versus 1.37 Å) and a higher ccRMSD for STEM (1.33 versus 0.99 Å). On identical "
+    "textual prompts a vision model and its text model perform the same: the median difference in "
+    "ccRMSD is +0.01 Å over 17 comparisons. |",
+    "| 2 | How does the number of parameters relate to accuracy? (EXP1) "
+    "| Larger models are more accurate. "
+    "| Supported, with a modest size of effect. The average Spearman rank correlation between ccRMSD "
+    "and parameter count is -0.57 for the Qwen3 models (negative in 26 of 28 cases) and -0.56 for the "
+    "Gemma-3 models (negative in 23 of 27 cases). With only the stoichiometry in the prompt, the median "
+    "ccRMSD falls from 1.34 Å (Qwen3-0.6B) to 1.15 Å (Qwen3-14B) and from 1.33 Å (Gemma-3-270M) to "
+    "1.07 Å (Gemma-3-12B). |",
+    "| 3 | Does the space group in the prompt improve CSP? (EXP1) "
+    "| It improves CSP for every modality. "
+    "| Supported in the metrics that are sensitive to symmetry and not in ccRMSD. The fraction of test "
+    "structures matched by pymatgen StructureMatcher rises in 54 of 56 pairs of model and dataset, by a "
+    "median of 18 percentage points, and the mean absolute error of the lattice angles roughly halves. "
+    "The median change in ccRMSD is +0.01 Å. |",
+    "| 4 | Which modality improves CSP the most over the stoichiometry alone? (EXP1 and EXP2) "
+    "| XRD and STEM, because they measure the atomic arrangement directly. "
+    "| Supported. The XRD signal lowers ccRMSD for 7 of 8 models, by a median of 1.05 Å (the median "
+    "over models falls from 2.80 to 1.65 Å). The STEM signal as text lowers ccRMSD by 0.36 to 0.46 Å "
+    "and raises the matched fraction from 70-76% to 88-93%. For NQR, IR, Raman, INS, UV-Vis and eDOS "
+    "the median change in ccRMSD is between +0.01 and +0.07 Å. |",
+    "",
+    "## Which runs are complete",
+    "",
+]
 COMPLETE = "✓"
 INCOMPLETE = "-"
 
@@ -187,6 +229,7 @@ def main():
         "",
         f"Written by `results/progress/make_progress_page.py` on {datetime.now():%Y-%m-%d at %H:%M}.",
         "",
+        *HYPOTHESES,
         f"{COMPLETE} means the run is complete and {INCOMPLETE} means the run is not complete. "
         "A run of EXP1 or EXP2 is complete when its predictions file and its misses file together "
         "hold one row per test record. A run of EXP3 is complete when its `samples/summary.json` exists.",
