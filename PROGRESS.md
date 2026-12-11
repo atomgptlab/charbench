@@ -1,13 +1,14 @@
 # Progress of the experiment runs
 
-Written by `results/progress/make_progress_page.py` on 2026-12-11 at 09:09.
+Written by `results/progress/make_progress_page.py` on 2026-12-11 at 09:13.
 
-✓ means the run is complete: its predictions file and its misses file together hold one row per test record. - means the run is not complete.
+✓ means the run is complete and - means the run is not complete. A run of EXP1 or EXP2 is complete when its predictions file and its misses file together hold one row per test record. A run of EXP3 is complete when its `samples/summary.json` exists.
 
 | experiment | directory | complete runs |
 |---|---|---|
 | EXP1, model size ladders | `results/experiment_1` | 227 of 288 |
 | EXP2, vision versus text | `results/experiment_3` | 155 of 240 |
+| EXP3, error histograms from sampled structures | `results/experiment_2` | 56 of 56 |
 
 ## EXP1: model size ladders
 
@@ -194,3 +195,28 @@ The vision model with the signal as an image has no runs without a signal, becau
 |---|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
 | stoichiometry + signal | - | - | - | - | - | - | ✓ | ✓ |
 | stoichiometry + signal + space group | - | - | - | - | - | - | ✓ | ✓ |
+
+## EXP3: error histograms from sampled structures
+
+| model | complete runs |
+|---|---|
+| Qwen3-4B-unsloth-bnb-4bit | 28 of 28 |
+| gemma-3-4b-it-unsloth-bnb-4bit | 28 of 28 |
+
+### Qwen3-4B-unsloth-bnb-4bit (28 of 28)
+
+| information configuration | NQR | IR | Raman | INS | UV-Vis | eDOS | XRD |
+|---|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
+| stoichiometry | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| stoichiometry + space group | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| stoichiometry + signal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| stoichiometry + signal + space group | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+
+### gemma-3-4b-it-unsloth-bnb-4bit (28 of 28)
+
+| information configuration | NQR | IR | Raman | INS | UV-Vis | eDOS | XRD |
+|---|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
+| stoichiometry | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| stoichiometry + space group | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| stoichiometry + signal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| stoichiometry + signal + space group | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
