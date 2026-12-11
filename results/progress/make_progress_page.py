@@ -45,6 +45,24 @@ ARM_LABELS = {
     "vlm_text": "vision model, signal as text",
     "vlm_image": "vision model, signal as an image",
 }
+# The AtomBench metrics shown for each complete run of EXP1 and EXP2. A name is the
+# path of the number in the "metrics" block of the run's atombench_metrics.json,
+# joined by dots (the same names as in results/database). That file holds more
+# (medians, errors by crystal system, one record per test structure).
+METRICS = [
+    "counts.n_test", "counts.by_status.scored",
+    "ccRMSD.value", "ccRMSD.mean", "PDD.root_mean_square",
+    "RMSE.AtomGen.match_rate_test_set", "RMSE.AtomGen.mean_cartesian_rms_angstrom",
+    "RMSE.strict.match_rate_test_set", "RMSE.strict.mean_cartesian_rms_angstrom",
+    "space_group.match_rate_test_set", "composition.match_rate_test_set",
+    "MAE.average_mae.a", "MAE.average_mae.b", "MAE.average_mae.c",
+    "MAE.average_mae.alpha", "MAE.average_mae.beta", "MAE.average_mae.gamma",
+    "KLD.a", "KLD.b", "KLD.c", "KLD.alpha", "KLD.beta", "KLD.gamma",
+    "density.mean", "volume_per_atom.mean",
+    "aligned.aligned_rmse.mean", "aligned.chamfer.mean", "aligned.hausdorff.mean",
+    "aligned.sinkhorn.mean", "aligned.matched_fraction.mean",
+    "XRD.wasserstein.mean", "XRD.rwp.mean",
+]
 COMPLETE = "✓"
 INCOMPLETE = "-"
 
@@ -95,6 +113,37 @@ def count(done):
     return f"{sum(done.values())} of {len(done)}"
 
 
+def lookup(metrics, name):
+    """The number at a dotted name, for example "RMSE.AtomGen.match_rate_test_set"."""
+    value = metrics
+    for key in name.split("."):
+        value = value[key]
+    return value
+
+
+def metrics_table(runs):
+    """One Markdown table: a row per complete run, a column per AtomBench metric.
+
+    runs is a list of (configuration, modality, run directory). A run without
+    atombench_metrics.json (complete, but not scored yet) gets a row of hyphens.
+    """
+    lines = ["| information configuration | modality | " + " | ".join(METRICS) + " |",
+             "|---|---|" + "--:|" * len(METRICS)]
+    for configuration, modality, leaf in runs:
+        metrics_file = leaf / "atombench_metrics.json"
+        if metrics_file.exists():
+            metrics = json.loads(metrics_file.read_text())["metrics"]
+            values = [lookup(metrics, name) for name in METRICS]
+            # AtomBench gives no number where it has nothing to average (for example
+            # the mean RMS of the matched structures when no structure matched).
+            values = [INCOMPLETE if value is None else f"{value:.4g}" for value in values]
+        else:
+            values = [INCOMPLETE] * len(METRICS)
+        lines.append(f"| {CONFIGURATION_LABELS[configuration]} | {MODALITY_LABELS[modality]} | "
+                     + " | ".join(values) + " |")
+    return lines
+
+
 def main():
     experiment_1 = load(EXPERIMENT_1 / "make_model_dirs.py")
     experiment_2 = load(EXPERIMENT_2 / "runs.py")
@@ -102,19 +151,26 @@ def main():
 
     # EXP1: one table per model.
     exp1_sections = []   # (model name, done)
+    exp1_complete = {}   # model name -> [(configuration, modality, run directory)]
     for model_class, model_name, _, _, _ in experiment_1.MODELS:
         done = {}
         for configuration in experiment_1.CONFIGURATIONS:
-            for modality in experiment_1.MODALITIES:
+            for modality in MODALITIES:
                 leaf = EXPERIMENT_1 / model_class / model_name / configuration / modality
                 done[configuration, modality] = is_complete(leaf)
+                if done[configuration, modality]:
+                    exp1_complete.setdefault(model_name, []).append((configuration, modality, leaf))
         exp1_sections.append((model_name, done))
 
     # EXP2: one table per model pair and way of giving the signal.
     exp2_sections = {}   # (pair, arm) -> done
+    exp2_complete = {}   # (pair, arm) -> [(configuration, modality, run directory)]
     for run in experiment_3.all_runs():
         done = exp2_sections.setdefault((run["pair"], run["arm"]), {})
         done[run["configuration"], run["modality"]] = is_complete(run["leaf"])
+        if done[run["configuration"], run["modality"]]:
+            exp2_complete.setdefault((run["pair"], run["arm"]), []).append(
+                (run["configuration"], run["modality"], run["leaf"]))
 
     # EXP3: one table per model.
     exp3_sections = {}   # model name -> done
@@ -183,6 +239,24 @@ def main():
     for name, done in exp3_sections.items():
         lines += ["", f"### {name} ({count(done)})", ""]
         lines += table(experiment_2.CONFIGURATIONS, done)
+
+    lines += [
+        "",
+        "## AtomBench metrics of the complete runs",
+        "",
+        "One row per complete run of EXP1 and EXP2, read from the `atombench_metrics.json` of its "
+        "run directory. A column name is the path of the number in the metrics of AtomBench. "
+        "The sampled structures of EXP3 have not been scored with AtomBench.",
+    ]
+    for name, _ in exp1_sections:
+        if name in exp1_complete:
+            lines += ["", f"### EXP1 metrics: {name}", ""]
+            lines += metrics_table(exp1_complete[name])
+    for (pair, arm), runs in exp2_complete.items():
+        which_model = experiment_3.ARMS[arm][0]
+        model = experiment_3.PAIRS[pair][which_model].split("/")[-1]
+        lines += ["", f"### EXP2 metrics: {model}, {ARM_LABELS[arm]}", ""]
+        lines += metrics_table(runs)
 
     OUTPUT.write_text("\n".join(lines) + "\n")
     print(f"EXP1: {count(exp1_all)} runs complete")
