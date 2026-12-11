@@ -1,6 +1,6 @@
 # Progress of the experiment runs
 
-Written by `results/progress/make_progress_page.py` on 2026-12-11 at 10:50.
+Written by `results/progress/make_progress_page.py` on 2026-12-11 at 11:09.
 
 ## Hypotheses and results so far
 
@@ -13,6 +13,8 @@ Interim results as of 2026-12-11, from the 382 complete runs of EXP1 and EXP2 (`
 | 3 | Does the space group in the prompt improve CSP? (EXP1 and EXP2) | It improves CSP for every modality. | Supported on the metrics that are sensitive to symmetry and on the median ccRMSD, not on the ccRMSD value. Over 161 pairs, the StructureMatcher match rate improves in 96% of pairs (median +0.17), the space-group match rate in 98%, the lattice angle errors in 99% (by 5.1 to 7.7 degrees) and the median ccRMSD in 72%. The ccRMSD value improves in only 54%. The match rate improves in 91 to 100% of pairs in every one of the eight modalities. |
 | 4 | Which modality improves CSP the most over the stoichiometry alone? (EXP1 and EXP2) | XRD and STEM, because they measure the atomic arrangement directly. | Supported. Averaged over 34 metrics, the signal as text improves 82% of pairs for STEM (12 pairs, 22 metrics significantly better) and 67% for XRD (28 pairs, 12 metrics significantly better). The other six modalities are between 41% and 51%, where 50% means no effect. The STEM result comes only from the EXP2 models, because the STEM runs of EXP1 are not complete. |
 
+**Best single model so far, as a candidate baseline:** Qwen3-14B in EXP1. On the 12 combinations of modality and information configuration that all nine EXP1 models have finished, it has the lowest mean ccRMSD value (1.204 Å), the lowest mean median ccRMSD (0.618 Å) and the highest mean StructureMatcher match rate (36.0%). Qwen3-4B is a close second at a third of the size: on the 20 combinations shared by all models except Gemma-3-12B, its mean ccRMSD value is slightly lower (1.204 against 1.231 Å) and its match rate is lower (36.0% against 40.9%). Qwen3-14B has 20 of its 32 runs finished, so this can still change. The models of EXP2 train on fewer structures and cannot be ranked against those of EXP1. Among them, on XRD and STEM, Qwen3-VL-8B with the signal as an image has the lowest errors (mean ccRMSD value 0.948 Å over 4 runs), and Qwen3-8B is the best of the models given the signal as text (1.122 Å over 8 runs).
+
 ## Which runs are complete
 
 ✓ means the run is complete and - means the run is not complete. A run of EXP1 or EXP2 is complete when its predictions file and its misses file together hold one row per test record. A run of EXP3 is complete when its `samples/summary.json` exists.
@@ -20,7 +22,7 @@ Interim results as of 2026-12-11, from the 382 complete runs of EXP1 and EXP2 (`
 | experiment | directory | complete runs |
 |---|---|---|
 | EXP1, model size ladders | `results/experiment_1` | 227 of 288 |
-| EXP2, vision versus text | `results/experiment_3` | 155 of 240 |
+| EXP2, vision versus text | `results/experiment_3` | 156 of 240 |
 | EXP3, error histograms from sampled structures | `results/experiment_2` | 56 of 56 |
 
 ## EXP1: model size ladders
@@ -128,7 +130,7 @@ The vision model with the signal as an image has no runs without a signal, becau
 | Qwen3-VL-8B-Instruct-unsloth-bnb-4bit | vision model, signal as text | 26 of 32 |
 | Qwen3-VL-8B-Instruct-unsloth-bnb-4bit | vision model, signal as an image | 16 of 16 |
 | Meta-Llama-3.1-8B-Instruct-bnb-4bit | text model, signal as text | 32 of 32 |
-| Llama-3.2-11B-Vision-Instruct-unsloth-bnb-4bit | vision model, signal as text | 14 of 32 |
+| Llama-3.2-11B-Vision-Instruct-unsloth-bnb-4bit | vision model, signal as text | 15 of 32 |
 | Llama-3.2-11B-Vision-Instruct-unsloth-bnb-4bit | vision model, signal as an image | 15 of 16 |
 | Mistral-Nemo-Instruct-2407-bnb-4bit | text model, signal as text | 8 of 32 |
 | Pixtral-12B-2409-bnb-4bit | vision model, signal as text | 8 of 32 |
@@ -168,12 +170,12 @@ The vision model with the signal as an image has no runs without a signal, becau
 | stoichiometry + signal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | stoichiometry + signal + space group | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 
-### Llama-3.2-11B-Vision-Instruct-unsloth-bnb-4bit: vision model, signal as text (14 of 32)
+### Llama-3.2-11B-Vision-Instruct-unsloth-bnb-4bit: vision model, signal as text (15 of 32)
 
 | information configuration | NQR | IR | Raman | INS | UV-Vis | eDOS | XRD | STEM |
 |---|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
 | stoichiometry | - | - | - | - | - | - | ✓ | ✓ |
-| stoichiometry + space group | - | - | - | - | - | - | ✓ | ✓ |
+| stoichiometry + space group | - | - | - | - | - | ✓ | ✓ | ✓ |
 | stoichiometry + signal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | stoichiometry + signal + space group | - | - | - | - | - | - | ✓ | ✓ |
 
@@ -652,6 +654,7 @@ One row per complete run of EXP1 and EXP2, read from the `atombench_metrics.json
 | stoichiometry + signal | Raman | 352 | 348 | 1.155 | 1.003 | 1.317 | 0.1222 | 0.1093 | 0.09375 | 0.03266 | 0.1477 | 0.6364 | 0.8059 | 1.095 | 2.53 | 9.533 | 8.871 | 13.7 | 0.02434 | 0.02786 | 0.05089 | 0.01548 | 0.01447 | 0.03056 | 1.325 | 5.555 | 1.423 | 2.525 | 1.924 | 8.508 | 0.7961 | 4.195 | 1.076 |
 | stoichiometry + signal | INS | 352 | 351 | 1.018 | 0.851 | 1.129 | 0.2926 | 0.06973 | 0.2386 | 0.01603 | 0.2528 | 0.9574 | 0.5837 | 0.6914 | 1.401 | 16.25 | 15.04 | 16.87 | 0.0218 | 0.02462 | 0.04452 | 0.0378 | 0.0335 | 0.04317 | 1.325 | 3.889 | 1.112 | 2.059 | 1.326 | 3.013 | 0.8499 | 3.694 | 1.107 |
 | stoichiometry + signal | UV-Vis | 352 | 351 | 1.104 | 0.8994 | 1.229 | 0.1989 | 0.105 | 0.1449 | 0.02671 | 0.1733 | 0.892 | 0.7339 | 0.9397 | 2.193 | 15.04 | 14.24 | 17.44 | 0.02788 | 0.02934 | 0.08591 | 0.03127 | 0.03042 | 0.04395 | 1.493 | 4.682 | 1.353 | 2.423 | 1.746 | 5.746 | 0.836 | 3.76 | 1.1 |
+| stoichiometry + space group | eDOS | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - |
 | stoichiometry + signal | eDOS | 352 | 343 | 1.367 | 1.025 | 1.446 | 0.2358 | 0.08688 | 0.1903 | 0.01633 | 0.2131 | 0.9176 | 0.6954 | 0.8999 | 1.724 | 15.33 | 13.45 | 16.48 | 0.02726 | 0.03367 | 0.06049 | 0.03366 | 0.03016 | 0.04386 | 1.666 | 5.614 | 1.185 | 2.222 | 1.385 | 3.142 | 0.8209 | 4.21 | 1.165 |
 | stoichiometry + signal | NQR | 352 | 351 | 1.493 | 0.9694 | 1.554 | 0.2926 | 0.08059 | 0.2443 | 0.03703 | 0.2727 | 0.9602 | 0.638 | 0.8372 | 1.784 | 11.61 | 8.95 | 13.32 | 0.03058 | 0.04181 | 0.07262 | 0.02066 | 0.01516 | 0.02597 | 1.204 | 7.103 | 0.9753 | 1.811 | 1.159 | 2.344 | 0.8741 | 3.787 | 1.137 |
 

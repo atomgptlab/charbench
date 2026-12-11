@@ -107,6 +107,17 @@ HYPOTHESES = [
     "better). The other six modalities are between 41% and 51%, where 50% means no effect. "
     "The STEM result comes only from the EXP2 models, because the STEM runs of EXP1 are not complete. |",
     "",
+    "**Best single model so far, as a candidate baseline:** Qwen3-14B in EXP1. On the 12 combinations "
+    "of modality and information configuration that all nine EXP1 models have finished, it has the "
+    "lowest mean ccRMSD value (1.204 Å), the lowest mean median ccRMSD (0.618 Å) and the highest mean "
+    "StructureMatcher match rate (36.0%). Qwen3-4B is a close second at a third of the size: on the "
+    "20 combinations shared by all models except Gemma-3-12B, its mean ccRMSD value is slightly lower "
+    "(1.204 against 1.231 Å) and its match rate is lower (36.0% against 40.9%). Qwen3-14B has 20 of "
+    "its 32 runs finished, so this can still change. The models of EXP2 train on fewer structures and "
+    "cannot be ranked against those of EXP1. Among them, on XRD and STEM, Qwen3-VL-8B with the signal "
+    "as an image has the lowest errors (mean ccRMSD value 0.948 Å over 4 runs), and Qwen3-8B is the "
+    "best of the models given the signal as text (1.122 Å over 8 runs).",
+    "",
     "## Which runs are complete",
     "",
 ]
