@@ -257,9 +257,9 @@
   }
  ],
  "cd_heat_map_gaussian_widths": {
-  "parameters": 0.2,
+  "parameters": 0.15,
   "match": 1.5,
-  "ccrmsd": 0.06
+  "ccrmsd": 0.05
  },
  "cd_size_ladder_runs": [
   {

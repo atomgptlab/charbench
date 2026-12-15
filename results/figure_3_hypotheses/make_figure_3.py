@@ -66,8 +66,8 @@ PANEL_SCALE = 1.2        # every panel is enlarged by this factor about its own 
 # (every prompt and every modality of EXP1). The width (standard deviation) of a Gaussian:
 # along the parameter count in powers of ten, along the percentage of structures matched
 # in percentage points, and along ccRMSD in Angstrom (between -1 and +1 Angstrom).
-HEAT_MAP_WIDTH = {"parameters": 0.20, "match": 1.5, "ccrmsd": 0.06}
-HEAT_MAP_GAMMA = 0.7     # below 1, the fainter parts of the heat map are brighter
+HEAT_MAP_WIDTH = {"parameters": 0.15, "match": 1.5, "ccrmsd": 0.05}
+HEAT_MAP_GAMMA = 0.6     # below 1, the fainter parts of the heat map are brighter
 HEAT_MAP_GRID = 200      # the heat map has this many pixels along each axis
 
 # The box-and-whisker figure of the supplementary information shows the pairs of runs of this model of EXP1.
@@ -148,10 +148,6 @@ def heat_map_panel(ax, ladder_runs, metric):
     total = along_y.T @ (along_x * weight[:, None])     # the sum over the runs; rows = vertical axis, columns = horizontal axis
     # The colour follows the sum raised to the power HEAT_MAP_GAMMA, which brings out the fainter parts.
     ax.imshow(total ** HEAT_MAP_GAMMA, origin="lower", aspect="auto", extent=[x_low, x_high, y_low, y_high], cmap="magma")
-    # Thin contour lines at four levels of the sum, and one small pale dot per run.
-    ax.contour(x_grid, y_grid, total, levels=total.max() * np.array([0.15, 0.35, 0.60, 0.85]),
-               colors="white", linewidths=0.3, alpha=0.45)
-    ax.scatter(x_runs, y_runs, s=1.2, color="white", alpha=0.45, linewidths=0, zorder=3)
     mean_line = (total * y_grid[:, None]).sum(axis=0) / total.sum(axis=0)
     ax.plot(x_grid, mean_line, color="#7fe0d0", linewidth=0.8)
     ax.set_xticks(np.log10([0.3, 1, 3, 10]), ["0.3", "1", "3", "10"])
@@ -164,21 +160,6 @@ def heat_map_panel(ax, ladder_runs, metric):
     for side in ["top", "right"]:
         ax.spines[side].set_visible(True)          # a full frame, as in Figure 2
     return difference
-
-
-def brightness_legend(ax):
-    """A small strip in the upper left of a heat map that says what the brightness means."""
-    strip = ax.inset_axes([0.06, 0.90, 0.34, 0.035])
-    strip.imshow(np.linspace(0, 1, 100)[None, :], aspect="auto", cmap="magma", extent=[0, 1, 0, 1])
-    strip.set_xticks([])
-    strip.set_yticks([])
-    for side in strip.spines.values():
-        side.set_visible(True)
-        side.set_color("white")
-        side.set_linewidth(0.3)
-    labels = dict(transform=strip.transAxes, va="top", fontsize=4.3, color="white")
-    strip.text(0, -0.5, "few", ha="left", **labels)
-    strip.text(1, -0.5, "many runs", ha="right", **labels)
 
 
 def difference_panel(ax, pairs, metric, order):
@@ -298,7 +279,6 @@ def main():
                       columnspacing=0.3, labelspacing=0.3, borderaxespad=0.3, frameon=False)
     letter(fig, axes[0, 0], "a", "Text input or image input")
     letter(fig, axes[0, 1], "b")
-    brightness_legend(axes[0, 2])
     letter(fig, axes[0, 2], "c", "Number of model parameters")
     letter(fig, axes[0, 3], "d")
     letter(fig, axes[1, 0], "e", "Space group added to the prompt")
