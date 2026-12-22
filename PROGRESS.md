@@ -1,6 +1,6 @@
 # Progress of the experiment runs
 
-Written by `results/progress/make_progress_page.py` on 2026-12-22 at 12:21.
+Written by `results/progress/make_progress_page.py` on 2026-12-22 at 12:27.
 
 ## Hypotheses and results so far
 
@@ -24,6 +24,50 @@ Interim results as of 2026-12-11, from the 382 complete runs of EXP1 and EXP2 (`
 | EXP1, model size ladders | `results/experiment_1` | 282 of 288 |
 | EXP2, vision versus text | `results/experiment_3` | 240 of 240 |
 | EXP3, error histograms from sampled structures | `results/experiment_2` | 56 of 56 |
+
+## Dataset sizes
+
+The number of crystal structures in the training, validation and test split of each modality, as the runs use them (`num_train`, `num_val` and `num_test` of the `config.json` of a run). Within one experiment the sizes are the same for every model and every information configuration.
+
+### EXP1 dataset sizes (`datasets/experiment_1`)
+
+| modality | training | validation | test | total |
+|---|--:|--:|--:|--:|
+| NQR | 8,769 | 1,096 | 1,097 | 10,962 |
+| IR | 3,844 | 480 | 481 | 4,805 |
+| Raman | 4,059 | 507 | 508 | 5,074 |
+| INS | 11,395 | 1,424 | 1,425 | 14,244 |
+| UV-Vis | 5,644 | 705 | 707 | 7,056 |
+| eDOS | 12,800 | 1,600 | 1,600 | 16,000 |
+| XRD | 12,800 | 1,600 | 1,600 | 16,000 |
+| STEM | 2,805 | 350 | 352 | 3,507 |
+
+### EXP2 dataset sizes (`datasets/experiment_3`)
+
+| modality | training | validation | test | total |
+|---|--:|--:|--:|--:|
+| NQR | 2,805 | 350 | 352 | 3,507 |
+| IR | 2,805 | 350 | 352 | 3,507 |
+| Raman | 2,805 | 350 | 352 | 3,507 |
+| INS | 2,805 | 350 | 352 | 3,507 |
+| UV-Vis | 2,805 | 350 | 352 | 3,507 |
+| eDOS | 2,805 | 350 | 352 | 3,507 |
+| XRD | 2,805 | 350 | 352 | 3,507 |
+| STEM | 2,805 | 350 | 352 | 3,507 |
+
+### EXP3 dataset sizes
+
+EXP3 trains no model. Each run takes the model that EXP1 trained on the dataset above and samples crystal structures for 10 materials of the EXP1 test split, until 30 sampled texts can be read as a crystal structure or 60 texts have been sampled for the material.
+
+| modality | test materials sampled |
+|---|--:|
+| NQR | 10 |
+| IR | 10 |
+| Raman | 10 |
+| INS | 10 |
+| UV-Vis | 10 |
+| eDOS | 10 |
+| XRD | 10 |
 
 ## EXP1: model size ladders
 

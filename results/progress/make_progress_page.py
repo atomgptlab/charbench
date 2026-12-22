@@ -171,6 +171,31 @@ def count(done):
     return f"{sum(done.values())} of {len(done)}"
 
 
+def dataset_sizes_table(runs):
+    """One Markdown table: a row per modality, a column per split of the dataset.
+
+    runs is a list of (modality, run directory). The sizes are the num_train,
+    num_val and num_test of the run's config.json. Within one experiment every
+    run of a modality has the same sizes, so one run per modality is read.
+    """
+    sizes = {}   # modality -> (training, validation, test)
+    for modality, leaf in runs:
+        config_file = leaf / "config.json"
+        if modality not in sizes and config_file.exists():
+            config = json.loads(config_file.read_text())
+            sizes[modality] = (config["num_train"], config["num_val"], config["num_test"])
+
+    lines = ["| modality | training | validation | test | total |",
+             "|---|--:|--:|--:|--:|"]
+    for modality in MODALITIES:
+        if modality in sizes:
+            training, validation, test = sizes[modality]
+            total = training + validation + test
+            lines.append(f"| {MODALITY_LABELS[modality]} | {training:,} | {validation:,} "
+                         f"| {test:,} | {total:,} |")
+    return lines
+
+
 def lookup(metrics, name):
     """The number at a dotted name, for example "RMSE.AtomGen.match_rate_test_set"."""
     value = metrics
@@ -210,11 +235,13 @@ def main():
     # EXP1: one table per model.
     exp1_sections = []   # (model name, done)
     exp1_complete = {}   # model name -> [(configuration, modality, run directory)]
+    exp1_runs = []       # (modality, run directory), for the table of dataset sizes
     for model_class, model_name, _, _, _ in experiment_1.MODELS:
         done = {}
         for configuration in experiment_1.CONFIGURATIONS:
             for modality in MODALITIES:
                 leaf = EXPERIMENT_1 / model_class / model_name / configuration / modality
+                exp1_runs.append((modality, leaf))
                 done[configuration, modality] = is_complete(leaf)
                 if done[configuration, modality]:
                     exp1_complete.setdefault(model_name, []).append((configuration, modality, leaf))
@@ -223,6 +250,7 @@ def main():
     # EXP2: one table per model pair and way of giving the signal.
     exp2_sections = {}   # (pair, arm) -> done
     exp2_complete = {}   # (pair, arm) -> [(configuration, modality, run directory)]
+    exp2_runs = [(run["modality"], run["leaf"]) for run in experiment_3.all_runs()]
     for run in experiment_3.all_runs():
         done = exp2_sections.setdefault((run["pair"], run["arm"]), {})
         done[run["configuration"], run["modality"]] = is_complete(run["leaf"])
@@ -255,6 +283,33 @@ def main():
         f"| EXP1, model size ladders | `results/experiment_1` | {count(exp1_all)} |",
         f"| EXP2, vision versus text | `results/experiment_3` | {count(exp2_all)} |",
         f"| EXP3, error histograms from sampled structures | `results/experiment_2` | {count(exp3_all)} |",
+        "",
+        "## Dataset sizes",
+        "",
+        "The number of crystal structures in the training, validation and test split of each "
+        "modality, as the runs use them (`num_train`, `num_val` and `num_test` of the `config.json` "
+        "of a run). Within one experiment the sizes are the same for every model and every "
+        "information configuration.",
+        "",
+        "### EXP1 dataset sizes (`datasets/experiment_1`)",
+        "",
+        *dataset_sizes_table(exp1_runs),
+        "",
+        "### EXP2 dataset sizes (`datasets/experiment_3`)",
+        "",
+        *dataset_sizes_table(exp2_runs),
+        "",
+        "### EXP3 dataset sizes",
+        "",
+        "EXP3 trains no model. Each run takes the model that EXP1 trained on the dataset above and "
+        f"samples crystal structures for {experiment_2.MATERIALS_PER_MODALITY} materials of the EXP1 "
+        f"test split, until {experiment_2.NUM_PARSED} sampled texts can be read as a crystal "
+        f"structure or {experiment_2.MAX_OUTPUTS} texts have been sampled for the material.",
+        "",
+        "| modality | test materials sampled |",
+        "|---|--:|",
+        *[f"| {MODALITY_LABELS[m]} | {experiment_2.MATERIALS_PER_MODALITY} |"
+          for m in MODALITIES if m in experiment_2.MODALITIES],
         "",
         "## EXP1: model size ladders",
         "",
