@@ -1,6 +1,6 @@
 # Progress of the experiment runs
 
-Written by `results/progress/make_progress_page.py` on 2026-12-21 at 12:20.
+Written by `results/progress/make_progress_page.py` on 2026-12-22 at 12:21.
 
 ## Hypotheses and results so far
 
@@ -21,8 +21,8 @@ Interim results as of 2026-12-11, from the 382 complete runs of EXP1 and EXP2 (`
 
 | experiment | directory | complete runs |
 |---|---|---|
-| EXP1, model size ladders | `results/experiment_1` | 272 of 288 |
-| EXP2, vision versus text | `results/experiment_3` | 239 of 240 |
+| EXP1, model size ladders | `results/experiment_1` | 282 of 288 |
+| EXP2, vision versus text | `results/experiment_3` | 240 of 240 |
 | EXP3, error histograms from sampled structures | `results/experiment_2` | 56 of 56 |
 
 ## EXP1: model size ladders
@@ -32,12 +32,12 @@ Interim results as of 2026-12-11, from the 382 complete runs of EXP1 and EXP2 (`
 | Qwen3-0.6B-unsloth-bnb-4bit | 32 of 32 |
 | Qwen3-1.7B-unsloth-bnb-4bit | 32 of 32 |
 | Qwen3-4B-unsloth-bnb-4bit | 32 of 32 |
-| Qwen3-8B-unsloth-bnb-4bit | 31 of 32 |
-| Qwen3-14B-unsloth-bnb-4bit | 28 of 32 |
+| Qwen3-8B-unsloth-bnb-4bit | 32 of 32 |
+| Qwen3-14B-unsloth-bnb-4bit | 31 of 32 |
 | gemma-3-270m-it-unsloth-bnb-4bit | 32 of 32 |
-| gemma-3-1b-it-unsloth-bnb-4bit | 31 of 32 |
+| gemma-3-1b-it-unsloth-bnb-4bit | 32 of 32 |
 | gemma-3-4b-it-unsloth-bnb-4bit | 32 of 32 |
-| gemma-3-12b-it-unsloth-bnb-4bit | 22 of 32 |
+| gemma-3-12b-it-unsloth-bnb-4bit | 27 of 32 |
 
 ### Qwen3-0.6B-unsloth-bnb-4bit (32 of 32)
 
@@ -66,23 +66,23 @@ Interim results as of 2026-12-11, from the 382 complete runs of EXP1 and EXP2 (`
 | stoichiometry + signal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | stoichiometry + signal + space group | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 
-### Qwen3-8B-unsloth-bnb-4bit (31 of 32)
-
-| information configuration | NQR | IR | Raman | INS | UV-Vis | eDOS | XRD | STEM |
-|---|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
-| stoichiometry | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
-| stoichiometry + space group | ✓ | ✓ | ✓ | ✓ | ✓ | - | ✓ | ✓ |
-| stoichiometry + signal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
-| stoichiometry + signal + space group | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
-
-### Qwen3-14B-unsloth-bnb-4bit (28 of 32)
+### Qwen3-8B-unsloth-bnb-4bit (32 of 32)
 
 | information configuration | NQR | IR | Raman | INS | UV-Vis | eDOS | XRD | STEM |
 |---|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
 | stoichiometry | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | stoichiometry + space group | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
-| stoichiometry + signal | ✓ | ✓ | ✓ | ✓ | ✓ | - | ✓ | ✓ |
-| stoichiometry + signal + space group | ✓ | ✓ | ✓ | - | ✓ | - | ✓ | - |
+| stoichiometry + signal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| stoichiometry + signal + space group | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+
+### Qwen3-14B-unsloth-bnb-4bit (31 of 32)
+
+| information configuration | NQR | IR | Raman | INS | UV-Vis | eDOS | XRD | STEM |
+|---|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
+| stoichiometry | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| stoichiometry + space group | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| stoichiometry + signal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| stoichiometry + signal + space group | ✓ | ✓ | ✓ | ✓ | ✓ | - | ✓ | ✓ |
 
 ### gemma-3-270m-it-unsloth-bnb-4bit (32 of 32)
 
@@ -93,12 +93,12 @@ Interim results as of 2026-12-11, from the 382 complete runs of EXP1 and EXP2 (`
 | stoichiometry + signal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | stoichiometry + signal + space group | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 
-### gemma-3-1b-it-unsloth-bnb-4bit (31 of 32)
+### gemma-3-1b-it-unsloth-bnb-4bit (32 of 32)
 
 | information configuration | NQR | IR | Raman | INS | UV-Vis | eDOS | XRD | STEM |
 |---|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
 | stoichiometry | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
-| stoichiometry + space group | ✓ | ✓ | ✓ | ✓ | ✓ | - | ✓ | ✓ |
+| stoichiometry + space group | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | stoichiometry + signal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | stoichiometry + signal + space group | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 
@@ -111,13 +111,13 @@ Interim results as of 2026-12-11, from the 382 complete runs of EXP1 and EXP2 (`
 | stoichiometry + signal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | stoichiometry + signal + space group | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 
-### gemma-3-12b-it-unsloth-bnb-4bit (22 of 32)
+### gemma-3-12b-it-unsloth-bnb-4bit (27 of 32)
 
 | information configuration | NQR | IR | Raman | INS | UV-Vis | eDOS | XRD | STEM |
 |---|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
 | stoichiometry | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
-| stoichiometry + space group | - | ✓ | ✓ | ✓ | ✓ | - | - | ✓ |
-| stoichiometry + signal | ✓ | ✓ | - | - | - | - | - | ✓ |
+| stoichiometry + space group | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| stoichiometry + signal | ✓ | ✓ | - | ✓ | ✓ | - | - | ✓ |
 | stoichiometry + signal + space group | ✓ | ✓ | ✓ | - | ✓ | - | ✓ | ✓ |
 
 ## EXP2: vision versus text
@@ -131,7 +131,7 @@ The vision model with the signal as an image has no runs without a signal, becau
 | Qwen3-VL-8B-Instruct-unsloth-bnb-4bit | vision model, signal as an image | 16 of 16 |
 | Meta-Llama-3.1-8B-Instruct-bnb-4bit | text model, signal as text | 32 of 32 |
 | Llama-3.2-11B-Vision-Instruct-unsloth-bnb-4bit | vision model, signal as text | 32 of 32 |
-| Llama-3.2-11B-Vision-Instruct-unsloth-bnb-4bit | vision model, signal as an image | 15 of 16 |
+| Llama-3.2-11B-Vision-Instruct-unsloth-bnb-4bit | vision model, signal as an image | 16 of 16 |
 | Mistral-Nemo-Instruct-2407-bnb-4bit | text model, signal as text | 32 of 32 |
 | Pixtral-12B-2409-bnb-4bit | vision model, signal as text | 32 of 32 |
 | Pixtral-12B-2409-bnb-4bit | vision model, signal as an image | 16 of 16 |
@@ -179,11 +179,11 @@ The vision model with the signal as an image has no runs without a signal, becau
 | stoichiometry + signal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | stoichiometry + signal + space group | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 
-### Llama-3.2-11B-Vision-Instruct-unsloth-bnb-4bit: vision model, signal as an image (15 of 16)
+### Llama-3.2-11B-Vision-Instruct-unsloth-bnb-4bit: vision model, signal as an image (16 of 16)
 
 | information configuration | NQR | IR | Raman | INS | UV-Vis | eDOS | XRD | STEM |
 |---|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
-| stoichiometry + signal | ✓ | ✓ | - | ✓ | ✓ | ✓ | ✓ | ✓ |
+| stoichiometry + signal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | stoichiometry + signal + space group | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 
 ### Mistral-Nemo-Instruct-2407-bnb-4bit: text model, signal as text (32 of 32)
@@ -368,6 +368,7 @@ One row per complete run of EXP1 and EXP2, read from the `atombench_metrics.json
 | stoichiometry + space group | Raman | 508 | 508 | 1.045 | 0.888 | 1.176 | 0.2402 | 0.147 | 0.1654 | 0.0462 | 0.3799 | 0.8839 | 0.5476 | 0.7988 | 1.695 | 7.05 | 6.471 | 8.43 | 0.01253 | 0.01574 | 0.05388 | 0.01274 | 0.01205 | 0.01535 | 1.111 | 4.296 | 1.519 | 2.677 | 2.036 | 9.47 | 0.8695 | 3.609 | 1.039 |
 | stoichiometry + space group | INS | 1425 | 1425 | 0.7696 | 0.5474 | 0.8414 | 0.6667 | 0.06174 | 0.5853 | 0.01982 | 0.6407 | 0.9832 | 0.3253 | 0.3657 | 0.7179 | 5.476 | 5.351 | 4.697 | 0.009058 | 0.01002 | 0.02204 | 0.01153 | 0.01267 | 0.01021 | 0.7342 | 2.989 | 0.9184 | 1.691 | 1.116 | 2.945 | 0.9372 | 2.601 | 0.986 |
 | stoichiometry + space group | UV-Vis | 707 | 702 | 1.056 | 0.7409 | 1.143 | 0.4314 | 0.1092 | 0.3366 | 0.02999 | 0.4851 | 0.9293 | 0.5291 | 0.6232 | 1.127 | 7.008 | 6.185 | 6.56 | 0.01676 | 0.01583 | 0.02722 | 0.0137 | 0.01255 | 0.01317 | 0.9056 | 4.472 | 1.588 | 2.815 | 2.014 | 7.644 | 0.943 | 3.207 | 1.025 |
+| stoichiometry + space group | eDOS | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - |
 | stoichiometry + space group | XRD | 1600 | 1597 | 1.669 | 0.748 | 1.711 | 0.5319 | 0.08449 | 0.4288 | 0.02943 | 0.5713 | 0.9756 | 0.4314 | 0.5481 | 1.09 | 6.62 | 5.801 | 5.758 | 0.01771 | 0.01965 | 0.03717 | 0.01365 | 0.01295 | 0.01173 | 1.05 | 9.022 | 1.128 | 2.069 | 1.366 | 3.5 | 0.9202 | 3.396 | 1.091 |
 | stoichiometry + space group | STEM | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - |
 | stoichiometry + signal | NQR | 1097 | 1096 | 1.459 | 0.7324 | 1.5 | 0.4485 | 0.07004 | 0.3792 | 0.0265 | 0.3874 | 0.9881 | 0.4792 | 0.6399 | 1.204 | 10.58 | 9.01 | 10.17 | 0.02639 | 0.02862 | 0.041 | 0.02118 | 0.01686 | 0.02307 | 0.8414 | 5.883 | 0.9397 | 1.767 | 1.104 | 2.245 | 0.9176 | 3.02 | 0.985 |
@@ -412,13 +413,16 @@ One row per complete run of EXP1 and EXP2, read from the `atombench_metrics.json
 | stoichiometry + signal | Raman | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - |
 | stoichiometry + signal | INS | 1425 | 1425 | 0.7263 | 0.5514 | 0.8061 | 0.52 | 0.0573 | 0.4519 | 0.01637 | 0.4386 | 0.9923 | 0.3828 | 0.5067 | 1.066 | 9.758 | 9.046 | 10.66 | 0.01347 | 0.01877 | 0.04344 | 0.02135 | 0.02073 | 0.02681 | 0.7122 | 2.471 | 0.9153 | 1.709 | 1.08 | 2.425 | 0.8788 | 2.743 | 0.9895 |
 | stoichiometry + signal | UV-Vis | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - |
+| stoichiometry + signal | eDOS | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - |
 | stoichiometry + signal | XRD | 1600 | 1590 | 1.44 | 0.5733 | 1.487 | 0.5019 | 0.07025 | 0.435 | 0.02419 | 0.465 | 0.9675 | 0.3636 | 0.447 | 0.7486 | 7.607 | 6.675 | 8.109 | 0.01555 | 0.01789 | 0.02419 | 0.01502 | 0.01336 | 0.01875 | 0.7066 | 7.445 | 1.11 | 2.02 | 1.355 | 3.56 | 0.9414 | 2.595 | 0.7976 |
 | stoichiometry + signal | STEM | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - |
 | stoichiometry + signal + space group | NQR | 1097 | 1097 | 1.503 | 0.8208 | 1.541 | 0.5943 | 0.08797 | 0.4795 | 0.03832 | 0.5816 | 0.9918 | 0.4318 | 0.5147 | 0.9855 | 6.948 | 5.796 | 5.515 | 0.02528 | 0.0197 | 0.02818 | 0.01281 | 0.011 | 0.01061 | 1.187 | 6.836 | 0.9533 | 1.784 | 1.144 | 2.373 | 0.9412 | 3.222 | 1.076 |
 | stoichiometry + signal + space group | IR | 481 | 481 | 1.157 | 0.8932 | 1.245 | 0.3493 | 0.1494 | 0.237 | 0.03037 | 0.4116 | 0.9272 | 0.4875 | 0.6525 | 1.719 | 7.989 | 6.797 | 9.442 | 0.01743 | 0.0175 | 0.04195 | 0.01442 | 0.01305 | 0.01984 | 1.469 | 5.296 | 1.419 | 2.47 | 1.752 | 4.394 | 0.8625 | 3.86 | 1.059 |
 | stoichiometry + signal + space group | Raman | 508 | 506 | 1.006 | 0.8439 | 1.12 | 0.2815 | 0.1439 | 0.2028 | 0.04285 | 0.439 | 0.9055 | 0.5367 | 0.7835 | 1.665 | 6.228 | 5.684 | 6.857 | 0.013 | 0.01553 | 0.05573 | 0.01126 | 0.01075 | 0.01359 | 1.271 | 4.159 | 1.589 | 2.791 | 2.126 | 10.58 | 0.927 | 3.471 | 1.035 |
+| stoichiometry + signal + space group | INS | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - |
 | stoichiometry + signal + space group | UV-Vis | 707 | 706 | 1.222 | 0.7469 | 1.293 | 0.4413 | 0.1075 | 0.3451 | 0.02961 | 0.5092 | 0.9533 | 0.4888 | 0.6265 | 1.095 | 6.946 | 6.854 | 6.39 | 0.01527 | 0.02129 | 0.03032 | 0.01337 | 0.01362 | 0.01235 | 0.8845 | 5.352 | 1.318 | 2.38 | 1.69 | 6.137 | 0.9303 | 3.09 | 1.002 |
 | stoichiometry + signal + space group | XRD | 1600 | 1592 | 1.493 | 0.6028 | 1.538 | 0.595 | 0.07796 | 0.5062 | 0.02949 | 0.6088 | 0.9769 | 0.3162 | 0.3812 | 0.6272 | 5.433 | 4.913 | 5.109 | 0.01292 | 0.01589 | 0.02231 | 0.011 | 0.01125 | 0.01045 | 0.7893 | 7.636 | 1.089 | 1.985 | 1.334 | 3.599 | 0.9448 | 2.63 | 0.8186 |
+| stoichiometry + signal + space group | STEM | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - |
 
 ### EXP1 metrics: gemma-3-270m-it-unsloth-bnb-4bit
 
@@ -474,6 +478,7 @@ One row per complete run of EXP1 and EXP2, read from the `atombench_metrics.json
 | stoichiometry + space group | Raman | 508 | 497 | 1.588 | 1.303 | 1.712 | 0.1083 | 0.1318 | 0.08268 | 0.04536 | 0.1614 | 0.3917 | 0.8285 | 1.218 | 2.245 | 8.532 | 7.257 | 10.49 | 0.02801 | 0.02956 | 0.05029 | 0.01481 | 0.01246 | 0.01918 | 2.193 | 8.384 | 1.033 | 1.894 | 1.332 | 4.34 | 0.6473 | 4.338 | 1.106 |
 | stoichiometry + space group | INS | 1425 | 1423 | 0.8244 | 0.6016 | 0.901 | 0.6512 | 0.065 | 0.5572 | 0.01805 | 0.5853 | 0.9488 | 0.3094 | 0.362 | 0.7548 | 5.354 | 5.548 | 4.649 | 0.008593 | 0.009466 | 0.02658 | 0.01143 | 0.01308 | 0.01021 | 0.8225 | 3.151 | 0.8866 | 1.647 | 1.076 | 2.756 | 0.9281 | 2.72 | 1.008 |
 | stoichiometry + space group | UV-Vis | 707 | 578 | 1.316 | 1.036 | 1.424 | 0.2588 | 0.1517 | 0.1782 | 0.03227 | 0.2546 | 0.6549 | 0.6474 | 0.7348 | 1.356 | 7.298 | 6.337 | 6.882 | 0.01958 | 0.01992 | 0.03698 | 0.01297 | 0.01135 | 0.01198 | 1.312 | 6.87 | 1.421 | 2.558 | 1.818 | 6.421 | 0.9046 | 4.015 | 1.112 |
+| stoichiometry + space group | eDOS | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - |
 | stoichiometry + space group | XRD | 1600 | 1593 | 4.028 | 0.9011 | 4.049 | 0.5587 | 0.08886 | 0.4419 | 0.02545 | 0.5663 | 0.9581 | 0.4835 | 0.5704 | 1.166 | 5.54 | 4.97 | 5.052 | 0.03141 | 0.03165 | 0.0538 | 0.01092 | 0.01099 | 0.01101 | 1.062 | 98.06 | 1.181 | 2.147 | 1.444 | 3.847 | 0.9342 | 3.314 | 1.067 |
 | stoichiometry + space group | STEM | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - |
 | stoichiometry + signal | NQR | 1097 | 1092 | 1.439 | 0.8186 | 1.491 | 0.4239 | 0.0875 | 0.3482 | 0.03018 | 0.3619 | 0.9599 | 0.4659 | 0.6551 | 1.237 | 10.12 | 8.621 | 10.58 | 0.02411 | 0.02904 | 0.04446 | 0.01907 | 0.01597 | 0.02288 | 1.133 | 6.011 | 0.9744 | 1.838 | 1.153 | 2.332 | 0.9148 | 3.361 | 1.049 |
@@ -542,13 +547,18 @@ One row per complete run of EXP1 and EXP2, read from the `atombench_metrics.json
 | stoichiometry | eDOS | 1600 | 1598 | 1.218 | 0.8294 | 1.305 | 0.3013 | 0.06666 | 0.2525 | 0.0233 | 0.2906 | 0.9925 | 0.6177 | 0.7842 | 1.806 | 11.35 | 9.871 | 13.27 | 0.02325 | 0.02753 | 0.07971 | 0.02424 | 0.02052 | 0.03062 | 1.027 | 4.804 | 1.04 | 1.926 | 1.234 | 3.095 | 0.8096 | 3.558 | 1.109 |
 | stoichiometry | XRD | 1600 | 1595 | 2.83 | 0.842 | 2.857 | 0.3531 | 0.05818 | 0.3113 | 0.02492 | 0.3325 | 0.9838 | 0.5803 | 0.752 | 1.457 | 12.19 | 10.08 | 13.12 | 0.02816 | 0.03477 | 0.0577 | 0.02621 | 0.02232 | 0.03255 | 0.8499 | 23.59 | 1.137 | 2.093 | 1.344 | 3.142 | 0.87 | 3.246 | 1.054 |
 | stoichiometry | STEM | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - |
+| stoichiometry + space group | NQR | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - |
 | stoichiometry + space group | IR | 481 | 481 | 0.9791 | 0.7604 | 1.077 | 0.3784 | 0.1066 | 0.2911 | 0.02637 | 0.42 | 0.973 | 0.4134 | 0.4588 | 1.324 | 7.069 | 5.76 | 7.972 | 0.01439 | 0.01125 | 0.04138 | 0.01231 | 0.01062 | 0.01797 | 0.886 | 4.354 | 1.419 | 2.428 | 1.737 | 4.513 | 0.8697 | 3.509 | 1.032 |
 | stoichiometry + space group | Raman | 508 | 507 | 1.086 | 0.9271 | 1.225 | 0.2146 | 0.1306 | 0.1575 | 0.04144 | 0.3287 | 0.8996 | 0.6155 | 0.8596 | 1.691 | 7.038 | 6.378 | 7.488 | 0.01664 | 0.01873 | 0.04071 | 0.01196 | 0.01106 | 0.01525 | 1.235 | 4.874 | 1.479 | 2.608 | 1.965 | 8.58 | 0.8409 | 3.625 | 1.045 |
 | stoichiometry + space group | INS | 1425 | 1425 | 0.7147 | 0.5353 | 0.7919 | 0.6526 | 0.05813 | 0.5754 | 0.01948 | 0.6225 | 0.9888 | 0.2981 | 0.3652 | 0.7402 | 5.609 | 5.259 | 4.632 | 0.008012 | 0.009636 | 0.02634 | 0.01195 | 0.0127 | 0.0101 | 0.7873 | 2.552 | 0.9288 | 1.712 | 1.128 | 3.053 | 0.945 | 2.599 | 0.9972 |
 | stoichiometry + space group | UV-Vis | 707 | 707 | 1.033 | 0.737 | 1.12 | 0.4455 | 0.1306 | 0.331 | 0.0419 | 0.4498 | 0.9547 | 0.4859 | 0.5984 | 1.168 | 6.699 | 6.214 | 6.868 | 0.01419 | 0.01464 | 0.02757 | 0.01186 | 0.01122 | 0.0124 | 0.8876 | 4.496 | 1.248 | 2.257 | 1.6 | 5.635 | 0.9033 | 3.106 | 1.062 |
+| stoichiometry + space group | eDOS | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - |
+| stoichiometry + space group | XRD | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - |
 | stoichiometry + space group | STEM | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - |
 | stoichiometry + signal | NQR | 1097 | 1095 | 2.034 | 1.395 | 2.088 | 0.1541 | 0.12 | 0.1076 | 0.036 | 0.1386 | 0.9872 | 0.7122 | 0.9627 | 1.858 | 14.23 | 11.71 | 13.76 | 0.03325 | 0.03786 | 0.07078 | 0.02585 | 0.01964 | 0.02659 | 1.931 | 12.75 | 1.066 | 2.026 | 1.22 | 2.107 | 0.8072 | 4.51 | 1.202 |
 | stoichiometry + signal | IR | 481 | 481 | 1.071 | 0.8681 | 1.219 | 0.2287 | 0.1374 | 0.1642 | 0.04261 | 0.2578 | 0.9751 | 0.5083 | 0.8458 | 2.099 | 11.24 | 9.162 | 16.44 | 0.01737 | 0.0278 | 0.07452 | 0.02291 | 0.01887 | 0.04198 | 1.091 | 4.265 | 1.334 | 2.307 | 1.643 | 3.594 | 0.7921 | 4.063 | 1.054 |
+| stoichiometry + signal | INS | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - |
+| stoichiometry + signal | UV-Vis | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - |
 | stoichiometry + signal | STEM | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - |
 | stoichiometry + signal + space group | NQR | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - |
 | stoichiometry + signal + space group | IR | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - |
@@ -736,6 +746,7 @@ One row per complete run of EXP1 and EXP2, read from the `atombench_metrics.json
 | stoichiometry + signal + space group | STEM | 352 | 352 | 0.7201 | 0.5459 | 0.7787 | 0.9545 | 0.05992 | 0.9062 | 0.05231 | 0.8608 | 0.983 | 0.1743 | 0.1843 | 0.2548 | 0 | 0 | 0.5011 | 0.002789 | 0.002547 | 0.0003724 | 0 | 0 | 0.0002324 | 0.1472 | 5.475 | 0.3847 | 0.7331 | 0.4498 | 1.137 | 0.9891 | 1.903 | 0.1847 |
 | stoichiometry + signal | IR | 352 | 341 | 1.24 | 1.023 | 1.405 | 0.1705 | 0.1504 | 0.1023 | 0.01434 | 0.1932 | 0.8892 | 0.6081 | 0.7512 | 2.157 | 12.55 | 11.58 | 16.56 | 0.0202 | 0.0238 | 0.05542 | 0.02514 | 0.02241 | 0.04334 | 1.35 | 4.811 | 1.36 | 2.397 | 1.691 | 4.052 | 0.8052 | 3.889 | 1.117 |
 | stoichiometry + signal + space group | IR | 352 | 350 | 1.104 | 0.8733 | 1.224 | 0.3494 | 0.09838 | 0.2812 | 0.03261 | 0.4318 | 0.9091 | 0.4375 | 0.562 | 1.108 | 6.023 | 5.138 | 7.804 | 0.01336 | 0.01632 | 0.0227 | 0.01081 | 0.009219 | 0.01794 | 1.035 | 4.852 | 1.442 | 2.508 | 1.808 | 4.863 | 0.8969 | 3.753 | 1.07 |
+| stoichiometry + signal | Raman | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - |
 | stoichiometry + signal + space group | Raman | 352 | 348 | 1.362 | 1.13 | 1.497 | 0.1676 | 0.1473 | 0.1165 | 0.04011 | 0.2784 | 0.5597 | 0.6283 | 0.8174 | 1.852 | 5.918 | 4.533 | 6.655 | 0.0165 | 0.0165 | 0.03445 | 0.008781 | 0.007091 | 0.01182 | 1.349 | 7.13 | 1.698 | 2.977 | 2.322 | 11.36 | 0.8879 | 4.429 | 1.062 |
 | stoichiometry + signal | INS | 352 | 352 | 1.006 | 0.8197 | 1.109 | 0.3068 | 0.07567 | 0.2472 | 0.01496 | 0.2443 | 0.9375 | 0.5692 | 0.6821 | 1.293 | 14.21 | 13.06 | 15.81 | 0.01913 | 0.02339 | 0.03934 | 0.03071 | 0.02626 | 0.04138 | 1.298 | 4.057 | 1.101 | 2.07 | 1.276 | 2.706 | 0.8243 | 3.578 | 1.115 |
 | stoichiometry + signal + space group | INS | 352 | 352 | 0.977 | 0.7832 | 1.056 | 0.554 | 0.06918 | 0.4801 | 0.02934 | 0.5 | 0.9091 | 0.3917 | 0.5018 | 0.9777 | 7.275 | 6.669 | 4.89 | 0.01121 | 0.01467 | 0.02551 | 0.01703 | 0.01509 | 0.009658 | 1.421 | 3.921 | 1.041 | 1.936 | 1.246 | 3.249 | 0.9067 | 3.478 | 1.102 |
