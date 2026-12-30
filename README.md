@@ -8,7 +8,7 @@ full crystal structure: lattice lengths, angles, atom types and fractional coord
 This repository holds the code that builds the datasets, fine-tunes and evaluates the models, and makes the
 figures and tables of the paper. It also holds the tabulated results behind those figures and tables.
 
-- **Paper:** *Language models infer crystal structures from multimodal characterization data*,
+- **Paper:** *Language models infer atomic structures from multimodal characterization data*,
   C. R. Campbell, A. Ajith, A. Waje, J. Lee, K. Choudhary (2026).
 - **Datasets:** [knc6/characterizationbench](https://huggingface.co/datasets/knc6/characterizationbench) on Hugging Face
 - **Leaderboard:** [JARVIS-Leaderboard, AtomGen](https://atomgptlab.github.io/jarvis_leaderboard/AI/AtomGen/)
@@ -123,7 +123,7 @@ them to your own paths before running.
 
 ```bibtex
 @article{campbell2026characterizationbench,
-  title   = {Language models infer crystal structures from multimodal characterization data},
+  title   = {Language models infer atomic structures from multimodal characterization data},
   author  = {Campbell, Charles Rhys and Ajith, Akshaya and Waje, Anuj and Lee, Jaehyung and Choudhary, Kamal},
   year    = {2026}
 }
