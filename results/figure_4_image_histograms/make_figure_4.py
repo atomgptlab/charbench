@@ -1,7 +1,7 @@
 """Step 2 of Figure 4: the error histograms of sampled predictions without and with the image.
 
-    /data/ccamp104/envs/crystal-drawings/bin/python draw_structures.py                      # step 1
-    /home/ccamp104/conda/miniconda3/envs/atomgpt/bin/python make_figure_4.py              # step 2
+    /path/to/envs/crystal-drawings/bin/python draw_structures.py                      # step 1
+    /path/to/miniconda3/envs/atomgpt/bin/python make_figure_4.py              # step 2
 
 Twelve panels, one column per material (two STEM materials, then two XRD materials) and three rows:
     A to D   the error histograms of 100 sampled predictions of two instances of Qwen3-VL-8B:

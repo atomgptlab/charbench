@@ -39,8 +39,8 @@ DEFAULT_REGISTRY = HERE.parent / "reduced_model_registry.json"
 DEFAULT_DATASET_ROOT = REPO / "datasets" / "hugging_face_source"
 
 ATOMGPT_REPO = REPO / "atomgpt"                 # the checkout the jobs import
-ATOMGPT_ENV = Path("/data/ccamp104/envs/atomgpt-arm")
-HF_HOME = Path("/data/ccamp104/hf_cache")
+ATOMGPT_ENV = Path("/path/to/envs/atomgpt-arm")
+HF_HOME = Path("/path/to/hf_cache")
 
 # Hyperparameters shared by every run (those of results/ir-smoke-test); the
 # per-directory keys are filled in by make_config().

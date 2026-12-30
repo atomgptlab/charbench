@@ -18,7 +18,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 REPO = HERE.parents[1]
 EXPERIMENT_1 = REPO / "results" / "experiment_1"
-ATOMGPT = Path("/data/ccamp104/repositories/atomgpt-experiment-2")
+ATOMGPT = Path("/path/to/atomgpt-experiment-2")
 
 MODELS = [
     # (model_class, model_name)

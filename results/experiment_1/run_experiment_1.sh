@@ -2,7 +2,7 @@
 # Experiment 1: build eDOS data, regenerate all datasets and configs, submit jobs.
 # Run from charbench repo root with `conda activate atomgpt`.
 set -euo pipefail
-cd /data/ccamp104/repositories/charbench
+cd /path/to/charbench
 
 # 1. Build the eDOS crystal-pattern pair file (~55,659 records from JARVIS edos_pdos)
 python datasets/crystal_pattern_pairs/make_crystal_pattern_pairs.py edos

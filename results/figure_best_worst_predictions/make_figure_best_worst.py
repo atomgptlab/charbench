@@ -23,7 +23,7 @@ The crystal structures are vector drawings in the style of the main text (../cry
 a bulk crystal is one conventional cell with thin cell lines, and a layer is three by three cells.
 
 Run (needs ase and pymatgen, on the login node):
-        /data/ccamp104/envs/crystal-drawings/bin/python make_figure_best_worst.py
+        /path/to/envs/crystal-drawings/bin/python make_figure_best_worst.py
 """
 import base64
 import csv

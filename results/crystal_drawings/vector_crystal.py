@@ -1,6 +1,6 @@
 """Work out the vector shapes (spheres, bonds, cell outline) of a ball-and-stick drawing of a crystal.
 
-    /data/ccamp104/envs/crystal-drawings/bin/python vector_crystal.py
+    /path/to/envs/crystal-drawings/bin/python vector_crystal.py
 
 The figures of the manuscript use this file. The drawing is made of vector shapes and not of
 pixels, so that it stays sharp at any size. crystal_shapes() returns the shapes as a plain

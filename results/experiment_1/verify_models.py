@@ -19,7 +19,7 @@ import traceback
 
 import torch
 
-REPO = "/data/ccamp104/repositories/charbench"
+REPO = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 SAMPLE_DATASET = f"{REPO}/datasets/experiment_1/ir/formula"
 
 DESIRED_LORA_TARGETS = [

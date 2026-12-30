@@ -14,6 +14,7 @@ the beginning) are not part of the totals. They are summed separately.
 The numbers of the Slurm jobs come from the log files in each run directory.
 Only the standard library and the sacct command are needed.
 """
+import getpass
 import json
 import re
 import statistics
@@ -39,7 +40,7 @@ def read_accounting():
     every start, and the elapsed time is summed over all of them.
     """
     text = subprocess.check_output(
-        ["sacct", "-u", "ccamp104", "-S", "2026-11-01", "-D", "-X", "-n", "-P",
+        ["sacct", "-u", getpass.getuser(), "-S", "2026-11-01", "-D", "-X", "-n", "-P",
          "-o", "JobID,State,ElapsedRaw"], text=True)
     jobs = {}
     for line in text.splitlines():

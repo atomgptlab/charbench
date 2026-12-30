@@ -36,14 +36,14 @@ CLUSTERS = {
     "agpthpc": {
         "slurm_lines": ["--partition=gpu", "--gres=gpu:1",
                         "--exclude=atomgptlab03,atomgptlab05"],
-        "env": "/data/ccamp104/envs/atomgpt-arm",
-        "hf_home": "/data/ccamp104/hf_cache",
+        "env": "/path/to/envs/atomgpt-arm",
+        "hf_home": "/path/to/hf_cache",
     },
     "skipjack": {
         "slurm_lines": ["--partition=h100", "--gres=gpu:1",
                         "--account=kchoudh2", "--qos=scavenger"],
-        "env": "/weka/scratch/jhu/kchoudh2/ccamp104/envs/atomgpt-x86",
-        "hf_home": "/weka/scratch/jhu/kchoudh2/ccamp104/hf_cache",
+        "env": "/path/to/envs/atomgpt-x86",
+        "hf_home": "/path/to/hf_cache",
     },
 }
 

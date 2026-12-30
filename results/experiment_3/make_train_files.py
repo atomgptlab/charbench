@@ -30,11 +30,11 @@ from runs import REPO, all_runs  # noqa: E402
 
 # The AtomGPT checkout of Experiment 3 (branch experiment-3-vision), so that the
 # Experiment 1 jobs keep using the unchanged one in the repository.
-ATOMGPT = Path("/data/ccamp104/repositories/atomgpt-experiment-3")
+ATOMGPT = Path("/path/to/atomgpt-experiment-3")
 ATOMBENCH = REPO / "atombench"
 # The Experiment 1 environment with a newer transformers on top, for Qwen3-VL (build_env.sbatch).
-ENV = Path("/data/ccamp104/envs/atomgpt-arm-exp3")
-HF_HOME = Path("/data/ccamp104/hf_cache")
+ENV = Path("/path/to/envs/atomgpt-arm-exp3")
+HF_HOME = Path("/path/to/hf_cache")
 
 BATCH_SIZE = 2
 LEARNING_RATE = 1e-4

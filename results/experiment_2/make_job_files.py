@@ -24,10 +24,10 @@ JOB_FILE = """#!/bin/bash
 # Per material: sample until {num_parsed} texts parse, at most {max_outputs} texts.
 # If the job is interrupted, submit it again: it carries on where it stopped.
 set -euo pipefail
-export HF_HOME=/data/ccamp104/hf_cache HF_HUB_DISABLE_PROGRESS_BARS=1 TQDM_DISABLE=1
+export HF_HOME=/path/to/hf_cache HF_HUB_DISABLE_PROGRESS_BARS=1 TQDM_DISABLE=1
 export PYTHONPATH={atomgpt}:{repo}/atombench${{PYTHONPATH:+:$PYTHONPATH}}
 cd {dir}
-/data/ccamp104/envs/atomgpt-arm/bin/python -m atomgpt.inverse_models.sample_structures \\
+/path/to/envs/atomgpt-arm/bin/python -m atomgpt.inverse_models.sample_structures \\
     --config_name {training_config} \\
     --ids_file {dir}/ids.txt \\
     --output_dir {dir}/samples \\

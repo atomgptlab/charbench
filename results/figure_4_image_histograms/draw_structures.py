@@ -1,6 +1,6 @@
 """Step 1 of Figure 4: work out the vector drawing of the true structure of the four materials.
 
-    /data/ccamp104/envs/crystal-drawings/bin/python draw_structures.py
+    /path/to/envs/crystal-drawings/bin/python draw_structures.py
 
 Reads the true structures from ../experiment_2_images/<modality>/with_image/samples/materials.jsonl
 and writes structures.json, a list with one entry per material that holds its modality, its id, its

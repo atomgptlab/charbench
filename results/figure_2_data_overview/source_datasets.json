@@ -6,7 +6,7 @@
   "field_definitions": {
     "crystal_property_pairs_included": "true if every record of the file holds both the crystal structure and the full signal used by this modality (binned spectrum, line list, pattern or image). false if one of the two is missing or must be computed. null if the file could not be inspected and nothing reliable indicates its contents.",
     "pairs_verified": "true only if the record fields were actually read (jq on the cluster, or feature names from the Hugging Face API). false means the value of crystal_property_pairs_included is inferred; see pairs_basis.",
-    "access": "public = shipped by the authors; cluster = readable by ccamp104 on the HPC; closed = named by the build scripts but not readable by ccamp104.",
+    "access": "public = shipped by the authors; cluster = readable by the authors on the HPC; closed = named by the build scripts but not readable by the authors.",
     "role": "shipped = the crystal-signal dataset itself; upstream = data it was derived from; alpaca = prompt dataset, listed only where it is the sole on-disk carrier of the signal.",
     "materials_in_paper": "Total row of Table tab:splits in paper/main.tex."
   },
@@ -303,7 +303,7 @@
           "label": "cluster: Alpaca dataset nqrgpt_dft_nosg",
           "access": "cluster",
           "role": "alpaca",
-          "path": "/data/ccamp104/repositories/charbench/datasets/hugging_face_source/nqrgpt_dft_nosg",
+          "path": "/path/to/charbench/datasets/hugging_face_source/nqrgpt_dft_nosg",
           "record_fields": {"id": "string", "instruction": "string", "input": "prompt text with up to 20 NQR lines", "output": "structure text"},
           "splits": {"train": 9865, "validation": 548, "test": 549},
           "crystal_property_pairs_included": false,
@@ -320,7 +320,7 @@
           "pairs_basis": "Cannot be read."
         }
       ],
-      "prompt_constructor": {"path": "/data/ccamp104/repositories/charbench/paper/figures/scripts/build_nqr_data.py", "access": "cluster", "note": "Copy in the paper repo; reads data('dft_3d') and writes the splits. Kamal's original is /data/kchoudh2/NQRGPT/scripts/build_nqr_data.py (closed)."}
+      "prompt_constructor": {"path": "/path/to/charbench/paper/figures/scripts/build_nqr_data.py", "access": "cluster", "note": "Copy in the paper repo; reads data('dft_3d') and writes the splits. Kamal's original is /data/kchoudh2/NQRGPT/scripts/build_nqr_data.py (closed)."}
     },
     "xrd": {
       "name": "X-ray diffraction",
@@ -349,7 +349,7 @@
         }
       ],
       "prompt_constructor": {
-        "path": "/data/ccamp104/repositories/charbench/atomgpt/atomgpt/scripts/diffractgpt/dataset_atomgpt_spectra.py",
+        "path": "/path/to/charbench/atomgpt/atomgpt/scripts/diffractgpt/dataset_atomgpt_spectra.py",
         "access": "cluster",
         "note": "Reads data('dft_3d'); smooth_xrd(atoms, intvl=0.3, thetas=[0, 90]). The DiffractGPT paper states a 180-point grid at 0.5 degree steps, which differs from intvl=0.3. Kamal's builders for the paper runs are /data/kchoudh2/DifferentialXRD/runs/dgpt/build_dgpt_data.py and runs/vlm/build_vlm_data.py (closed)."
       }
@@ -418,7 +418,7 @@
           "label": "cluster: microscopygpt_jarvisdft_2d (different dataset)",
           "access": "cluster",
           "role": "shipped",
-          "path": "/data/ccamp104/repositories/charbench/datasets/hugging_face_source/microscopygpt_jarvisdft_2d",
+          "path": "/path/to/charbench/datasets/hugging_face_source/microscopygpt_jarvisdft_2d",
           "record_fields": {"id": "string", "image": "image", "messages": "chat with structure text"},
           "splits": {"train": 992, "test": 111},
           "note": "JARVIS-DFT 2D set, NOT the C2DB set in the paper's table.",

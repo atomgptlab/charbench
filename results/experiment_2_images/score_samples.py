@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Compute the AMD error of every sampled crystal of the four sampling runs in this directory.
 
-    /data/ccamp104/envs/csp-score-x86/bin/python score_samples.py     (on the login node)
+    /path/to/envs/csp-score-x86/bin/python score_samples.py     (on the login node)
 
 Reads <modality>/<run>/samples/materials.jsonl and samples.jsonl of every run
 written by make_job_files.py, and writes two files next to this script:

@@ -5,7 +5,7 @@ in both and counts how many have exactly the same input text and the same output
 
 Run     sbatch make_alpaca_datasets.sbatch    # makes the datasets, then runs this check
         or, on a node with the ARM environment:
-        /data/ccamp104/envs/atomgpt-arm/bin/python check_against_old_text.py
+        /path/to/envs/atomgpt-arm/bin/python check_against_old_text.py
 
 The earlier datasets are read from two places:
   datasets/hugging_face_source/   copies of the Hugging Face datasets

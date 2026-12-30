@@ -12,7 +12,7 @@
     "generation_tokens_per_second": 924.6,
     "generation_node_used_gb": 15.16,
     "max_new_tokens": 2849,
-    "dataset": "/data/ccamp104/repositories/charbench/datasets/experiment_1/edos/formula_signal_spg",
+    "dataset": "/path/to/charbench/datasets/experiment_1/edos/formula_signal_spg",
     "node": "atomgptlab12",
     "node_total_gb": 127.6,
     "memory_limit_gb": 102.1,

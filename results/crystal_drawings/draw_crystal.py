@@ -1,6 +1,6 @@
 """Draw a crystal structure as a ball-and-stick picture with OVITO.
 
-    /data/ccamp104/envs/crystal-drawings/bin/python draw_crystal.py
+    /path/to/envs/crystal-drawings/bin/python draw_crystal.py
 
 The function draw_crystal() is what the figure scripts import. Run as a script, this file
 draws the six candidate materials of the figure of the distributional evaluation into
@@ -11,8 +11,8 @@ radii, thin bonds in the colours of their atoms, a thin grey outline of the draw
 transparent background, and atoms that fade towards white with their distance from the viewer.
 
 The environment was made with:
-    /usr/bin/python3.12 -m venv /data/ccamp104/envs/crystal-drawings
-    /data/ccamp104/envs/crystal-drawings/bin/pip install ovito==3.18.0 pymatgen ase matplotlib
+    /usr/bin/python3.12 -m venv /path/to/envs/crystal-drawings
+    /path/to/envs/crystal-drawings/bin/pip install ovito==3.18.0 pymatgen ase matplotlib
 """
 import io
 import itertools

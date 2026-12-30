@@ -4,7 +4,7 @@
 #SBATCH --cpus-per-task=4
 #SBATCH --mem=16G
 #SBATCH --time=04:00:00
-#SBATCH --output=/data/ccamp104/repositories/charbench/results/experiment_3/%x_%j.out
+#SBATCH --output=/path/to/charbench/results/experiment_3/%x_%j.out
 # Builds the environment of Experiment 3 and downloads its six models.
 #
 # Qwen3-VL needs transformers 4.57 or newer; the Experiment 1 environment
@@ -15,9 +15,9 @@
 # Runs on an ARM node, since atomgpt-arm is aarch64. No GPU is requested.
 set -euo pipefail
 export CUDA_VISIBLE_DEVICES=
-BASE=/data/ccamp104/envs/atomgpt-arm
-ENV=/data/ccamp104/envs/atomgpt-arm-exp3
-export HF_HOME=/data/ccamp104/hf_cache HF_HUB_DISABLE_PROGRESS_BARS=1
+BASE=/path/to/envs/atomgpt-arm
+ENV=/path/to/envs/atomgpt-arm-exp3
+export HF_HOME=/path/to/hf_cache HF_HUB_DISABLE_PROGRESS_BARS=1
 
 if [ ! -x "$ENV/bin/python" ]; then
   "$BASE/bin/python" -m venv --system-site-packages "$ENV"

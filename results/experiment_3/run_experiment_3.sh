@@ -4,9 +4,9 @@
 # It prints each step as it starts, and stops at the first step that fails.
 # Each step can also be run by hand.
 set -euo pipefail
-source /home/ccamp104/conda/miniconda3/etc/profile.d/conda.sh
+source /path/to/miniconda3/etc/profile.d/conda.sh
 conda activate atomgpt
-cd /data/ccamp104/repositories/charbench
+cd /path/to/charbench
 
 step="start"
 announce() {
@@ -29,15 +29,15 @@ trap 'echo; echo "!!! FAILED during: $step"; echo "    Nothing after this step w
 # Check that step 1 has been done, so no jobs are submitted into a broken setup.
 announce "Checking the environment, the models and the datasets"
 missing=0
-if [ -x /data/ccamp104/envs/atomgpt-arm-exp3/bin/python ]; then
-  echo "    ok       environment /data/ccamp104/envs/atomgpt-arm-exp3"
+if [ -x /path/to/envs/atomgpt-arm-exp3/bin/python ]; then
+  echo "    ok       environment /path/to/envs/atomgpt-arm-exp3"
 else
-  echo "    MISSING  environment /data/ccamp104/envs/atomgpt-arm-exp3"; missing=1
+  echo "    MISSING  environment /path/to/envs/atomgpt-arm-exp3"; missing=1
 fi
 for model in Qwen3-8B-unsloth-bnb-4bit Qwen3-VL-8B-Instruct-unsloth-bnb-4bit \
              Meta-Llama-3.1-8B-Instruct-bnb-4bit Llama-3.2-11B-Vision-Instruct-unsloth-bnb-4bit \
              Mistral-Nemo-Instruct-2407-bnb-4bit Pixtral-12B-2409-bnb-4bit; do
-  if [ -d "/data/ccamp104/hf_cache/hub/models--unsloth--$model/snapshots" ]; then
+  if [ -d "/path/to/hf_cache/hub/models--unsloth--$model/snapshots" ]; then
     echo "    ok       model unsloth/$model"
   else
     echo "    MISSING  model unsloth/$model"; missing=1

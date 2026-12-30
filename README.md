@@ -12,6 +12,7 @@ figures and tables of the paper. It also holds the tabulated results behind thos
   C. R. Campbell, A. Ajith, A. Waje, J. Lee, K. Choudhary (2026).
 - **Datasets:** [knc6/characterizationbench](https://huggingface.co/datasets/knc6/characterizationbench) on Hugging Face
 - **Leaderboard:** [JARVIS-Leaderboard, AtomGen](https://atomgptlab.github.io/jarvis_leaderboard/AI/AtomGen/)
+- **Fine-tuned models:** [atomgptlab/charbench_checkpoints](https://huggingface.co/atomgptlab/charbench_checkpoints) on Hugging Face
 - **Fine-tuning:** [AtomGPT](https://github.com/atomgptlab/atomgpt) · **Scoring:** [AtomBench](https://github.com/atomgptlab/atombench)
 
 ## The benchmark
@@ -129,6 +130,7 @@ results/
   full_model_registry.json   every fine-tuned model with its run settings
 scripts/train_and_predict.py dataset download, fine-tuning and leaderboard files in one command
 pyproject.toml               dependencies
+versions_of_the_paper.txt    package versions of the environments that produced the paper
 ```
 
 ## Reproducing the paper
@@ -141,11 +143,46 @@ pyproject.toml               dependencies
    predictions with AtomBench (match rate, ccRMSD, lattice errors). `results/database/port_scores.py` collects
    them into an SQLite database.
 3. **Figures and tables.** `results/figure_*/make_figure_*.py` and `results/database/make_*_tables.py` write the
-   figures and LaTeX tables. Their tabulated inputs (`*.json`, `*.csv`) are committed, so the figures can be
-   redrawn without retraining.
+   figures and LaTeX tables. The tabulated inputs of the figures (`*.json`, `*.csv`) are committed, so the figures
+   can be redrawn without retraining.
 
-The Slurm scripts and some default paths refer to the cluster where the runs were made (`/data/...`). Change
-them to your own paths before running.
+### Remaking the tables without retraining
+
+The table scripts read the database of scores (`results/database/results.sqlite`) and a few small files of each
+run directory (its settings and its early-stopping record). These files are too large or too many for git, so
+they are attached to the release as one archive, `charbench_run_records.tar.gz`. Unpack it at the root of the
+repository and make the folders that the scripts write into:
+
+```bash
+curl -L -O https://github.com/atomgptlab/charbench/releases/download/v12.30.2026/charbench_run_records.tar.gz
+tar xzf charbench_run_records.tar.gz
+mkdir -p paper/paper/tables paper/paper/figures
+
+cd results/database
+python manuscript_numbers.py          # every number that the text of the paper quotes
+python make_hypothesis_tables.py      # the summary table by question
+python make_dataset_tables.py         # the best run of each dataset, and the sizes of the splits
+python make_appendix_tables.py        # every metric of every run
+python make_hyperparameter_table.py   # the settings of every run
+```
+
+The tables are written into `paper/paper/tables/` and the copies of the figures into `paper/paper/figures/`.
+
+### Fine-tuned models
+
+The 528 fine-tuned models (LoRA adapters) are at
+[atomgptlab/charbench_checkpoints](https://huggingface.co/atomgptlab/charbench_checkpoints) on Hugging Face, one
+folder per run.
+
+### Versions
+
+`pyproject.toml` pins AtomGPT and AtomBench to the commits that produced the paper.
+`versions_of_the_paper.txt` lists every package version of the environments in which the runs were fine-tuned and
+scored. Experiment one used Transformers 4.51.3, and experiments two and three used Transformers 4.57.1 for the
+vision-language models.
+
+The Slurm scripts and some default paths are written for the cluster where the runs were made. Its folders appear
+as `/path/to/...`. Change them to your own paths before running.
 
 ## Citation
 

@@ -1,6 +1,6 @@
 """Draw the crystal structure of the example material of every modality of Figure 2 as vector graphics.
 
-    /data/ccamp104/envs/crystal-drawings/bin/python draw_example_structures.py
+    /path/to/envs/crystal-drawings/bin/python draw_example_structures.py
 
 Run make_figure_2.py once before this script (it writes figure_2_data.json, which names the
 example material of every modality) and once after it (it puts the drawings into the third row).

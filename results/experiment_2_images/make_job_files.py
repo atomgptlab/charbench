@@ -28,8 +28,8 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 REPO = HERE.parents[1]
 TRAINED = REPO / "results" / "experiment_3" / "qwen"
-ATOMGPT = Path("/data/ccamp104/repositories/atomgpt-experiment-3")
-PYTHON = "/data/ccamp104/envs/atomgpt-arm-exp3/bin/python"
+ATOMGPT = Path("/path/to/atomgpt-experiment-3")
+PYTHON = "/path/to/envs/atomgpt-arm-exp3/bin/python"
 
 # Test materials of datasets/experiment_3, chosen because they are well known.
 MATERIALS = {
@@ -67,7 +67,7 @@ JOB_FILE = """#!/bin/bash
 # Per material: sample until {num_parsed} texts parse, at most {max_outputs} texts.
 # If the job is interrupted, submit it again: it carries on where it stopped.
 set -euo pipefail
-export HF_HOME=/data/ccamp104/hf_cache HF_HUB_DISABLE_PROGRESS_BARS=1 TQDM_DISABLE=1
+export HF_HOME=/path/to/hf_cache HF_HUB_DISABLE_PROGRESS_BARS=1 TQDM_DISABLE=1
 export PYTHONPATH={atomgpt}:{repo}/atombench${{PYTHONPATH:+:$PYTHONPATH}}
 cd {dir}
 {python} -m atomgpt.inverse_models.sample_structures \\

@@ -7,8 +7,8 @@ prompt constructors read, as opposed to the Hugging Face Alpaca datasets
 
 How to read this file
   PUBLIC   = record the authors shipped (figshare / GitHub / Hugging Face).
-  CLUSTER  = copy on the HPC that ccamp104 can read today.
-  CLOSED   = path the build scripts name, but ccamp104 cannot read.
+  CLUSTER  = copy on the HPC that the authors can read today.
+  CLOSED   = path the build scripts name, but the authors cannot read.
   "checked" notes say exactly what was verified and how.
 
 Verification legend
