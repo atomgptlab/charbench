@@ -67,7 +67,7 @@ XRD_TEXT_LINES = ["Powder XRD pattern,", "..., 2-theta 0-90 degrees", "(intensit
 INTENSITY_LABEL = "intensity"
 # The label below every sketch of an experimental input: the unit of its horizontal axis, as in Figure 2.
 AXIS_LABELS = {"nqr": "MHz", "ins": "cm$^{-1}$", "raman": "cm$^{-1}$", "ir": "cm$^{-1}$", "uvvis": "eV", "edos": "eV",
-               "xrd": "2\u03b8 (deg)"}
+               "xrd": "2\u03b8 (\u00b0)"}
 LLM_NOTE = "experimental input\nas text"
 VLM_NOTE = "experimental input as\ntext or as an image"
 # The model families of the benchmark, written as text (Science asks for no logos in figures).
