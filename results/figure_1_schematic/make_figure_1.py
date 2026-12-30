@@ -60,6 +60,14 @@ INPUT_FIELD = "Experimental input"
 # It prints the first PRINTED_PEAKS peaks that are at least SMALLEST_PEAK high, and then "...".
 PRINTED_PEAKS = 3
 SMALLEST_PEAK = 0.05
+# The words that stand before the peaks in the text of an XRD prompt of the benchmark. The full text is
+# "Powder XRD pattern, Cu K-alpha, up to 20 tallest peaks, 2-theta 0-90 degrees (intensity, tallest = 1): ...".
+# The figure leaves out the middle part and prints "..." in its place.
+XRD_TEXT_LINES = ["Powder XRD pattern,", "..., 2-theta 0-90 degrees", "(intensity, tallest = 1):"]
+INTENSITY_LABEL = "intensity"
+# The label below every sketch of an experimental input: the unit of its horizontal axis, as in Figure 2.
+AXIS_LABELS = {"nqr": "MHz", "ins": "cm$^{-1}$", "raman": "cm$^{-1}$", "ir": "cm$^{-1}$", "uvvis": "eV", "edos": "eV",
+               "xrd": "2\u03b8 (deg)"}
 LLM_NOTE = "experimental input\nas text"
 VLM_NOTE = "experimental input as\ntext or as an image"
 # The model families of the benchmark, written as text (Science asks for no logos in figures).
@@ -277,6 +285,15 @@ def draw_experimental_input(ax, modality, example, colour):
     draw_curve(ax, x, intensity, colour)
 
 
+def draw_axes(page, x, y, width, height, x_label, y_label=None):
+    """The two axis lines of a small plot at this place of the page (mm), with a label below the plot
+    and, if wanted, a label at the left of the plot."""
+    page.plot([x, x, x + width], [y + height, y, y], color=INK, linewidth=0.4, solid_joinstyle="miter")
+    write(page, x + width / 2, y - 1.2, x_label, size=SMALL, ha="center")
+    if y_label:
+        write(page, x - 0.6, y + 0.6, y_label, size=SMALL, ha="right")
+
+
 def draw_powder_pattern(ax, material, colour):
     """The XRD pattern of the example material of the procedure panel, from 0 to 90 degrees two-theta."""
     x = np.linspace(0, 90, 2000)
@@ -341,7 +358,8 @@ def draw_modalities_panel(page, examples, structures):
         if key == "stem":
             sketch = inset(page, x_centre - 4.3, BOX_BOTTOM + 0.8, 8.6, 8.6)
         else:
-            sketch = inset(page, x_centre - 5.4, BOX_BOTTOM + 0.9, 10.8, 8.3)
+            sketch = inset(page, x_centre - 5.4, BOX_BOTTOM + 2.7, 10.8, 6.6)
+            write(page, x_centre, BOX_BOTTOM + 1.4, AXIS_LABELS[key], size=SMALL, ha="center")
         draw_experimental_input(sketch, key, examples[key]["example"], colour)
         draw_crystal(page, structures[key], x_centre, crystal_y, CRYSTAL_SIZE)
         # The probe ends at the upper left of the drawn crystal, which is smaller than its square in one direction.
@@ -362,7 +380,7 @@ def stage_heading(page, x, top, number, colour):
 
 
 def draw_stage_1(page, x, width, top, structures, material):
-    """A grid of crystals; one of them is framed, and a dashed line joins it to its XRD pattern."""
+    """A grid of crystals; one of them is framed, and an arrow leads from it to its XRD pattern."""
     cell_width, cell_height = 7.0, 5.6
     grid_left, grid_top = x + (width - 3 * cell_width) / 2, top - 12.6
     drawings = [structures["nqr"], structures["ir"], structures["raman"],
@@ -375,8 +393,11 @@ def draw_stage_1(page, x, width, top, structures, material):
     frame_x, frame_y = grid_left + cell_width + 0.3, grid_top - 3 * cell_height + 0.1
     box(page, frame_x, frame_y, cell_width - 0.6, cell_height - 0.2, BLUE, fill="none", corner=0.6, line=0.7)
     middle = grid_left + 1.5 * cell_width
-    page.plot([middle, middle], [frame_y, STAGE_BOTTOM + 7.4], color=BLUE, linewidth=0.6, linestyle=(0, (2.5, 1.5)))
-    draw_powder_pattern(inset(page, x + 3.0, STAGE_BOTTOM + 1.0, width - 6.0, 6.0), material, BLUE)
+    arrow(page, [(middle, frame_y), (middle, STAGE_BOTTOM + 7.7)], colour=BLUE, line=0.7, head=1.1)
+    plot_x, plot_y, plot_width, plot_height = x + 9.6, STAGE_BOTTOM + 3.0, width - 11.2, 4.3
+    draw_powder_pattern(inset(page, plot_x, plot_y, plot_width, plot_height), material, BLUE)
+    draw_axes(page, plot_x, plot_y, plot_width, plot_height, AXIS_LABELS["xrd"], INTENSITY_LABEL)
+    write(page, plot_x + plot_width, plot_y + plot_height - 0.5, "XRD", size=SMALL, colour=BLUE, ha="right", weight="bold")
 
 
 def draw_stage_2(page, x, width, top, material):
@@ -395,17 +416,24 @@ def draw_stage_2(page, x, width, top, material):
     write(page, field_x + 1.0, top - 16.8, INPUT_FIELD, size=SMALL, family=MONO)
     write(page, field_x + field_width - 1.0, top - 16.8, OPTIONAL, size=SMALL, colour=GREY, ha="right")
     inner_x, inner_width = field_x + 1.0, field_width - 2.0
-    text_bottom, text_height = STAGE_BOTTOM + 12.6, 7.8
+    # As text: the words that say which measurement this is and what the numbers mean, and then the peaks.
+    text_bottom, text_height = STAGE_BOTTOM + 9.7, 11.2
     box(page, inner_x, text_bottom, inner_width, text_height, edge, corner=0.6, line=0.4)
-    write(page, inner_x + 0.9, text_bottom + text_height - 1.4, "as text", size=SMALL, colour=PURPLE)
+    first_line = text_bottom + text_height - 1.5
+    write(page, inner_x + 0.9, first_line, "as text", size=SMALL, colour=PURPLE)
     peaks = [f"{angle:.1f} ({height:.2f})" for angle, height in material["xrd_peaks"] if height >= SMALLEST_PEAK]
-    write(page, inner_x + 0.9, text_bottom + 4.0, ", ".join(peaks[:2]) + ",", size=SMALL, family=MONO)
-    write(page, inner_x + 0.9, text_bottom + 1.8, ", ".join(peaks[2:PRINTED_PEAKS]) + ", ...", size=SMALL, family=MONO)
-    write(page, inner_x + inner_width / 2, STAGE_BOTTOM + 11.45, "or", size=SMALL, colour=GREY, ha="center", style="italic")
-    image_bottom, image_height = STAGE_BOTTOM + 2.2, 8.1
+    lines = XRD_TEXT_LINES + [", ".join(peaks[:2]) + ",", ", ".join(peaks[2:PRINTED_PEAKS]) + ", ..."]
+    write(page, inner_x + 8.0, first_line, lines[0], size=SMALL, family=MONO)
+    for number, line in enumerate(lines[1:], start=1):
+        write(page, inner_x + 0.9, first_line - 2.0 * number, line, size=SMALL, family=MONO)
+    write(page, inner_x + inner_width / 2, STAGE_BOTTOM + 8.9, "or", size=SMALL, colour=GREY, ha="center", style="italic")
+    # As image: a plot of the pattern with labelled axes.
+    image_bottom, image_height = STAGE_BOTTOM + 1.9, 6.2
     box(page, inner_x, image_bottom, inner_width, image_height, edge, corner=0.6, line=0.4)
-    write(page, inner_x + 0.9, image_bottom + image_height - 1.4, "as image", size=SMALL, colour=PURPLE)
-    draw_powder_pattern(inset(page, inner_x + 10.5, image_bottom + 0.8, inner_width - 11.5, image_height - 1.6), material, BLUE)
+    write(page, inner_x + 0.9, image_bottom + image_height - 1.1, "as image", size=SMALL, colour=PURPLE)
+    plot_x, plot_y, plot_width, plot_height = inner_x + 11.6, image_bottom + 2.4, inner_width - 13.0, image_height - 3.0
+    draw_powder_pattern(inset(page, plot_x, plot_y, plot_width, plot_height), material, BLUE)
+    draw_axes(page, plot_x, plot_y, plot_width, plot_height, AXIS_LABELS["xrd"], INTENSITY_LABEL)
     return text_bottom + text_height / 2, image_bottom + image_height / 2
 
 
