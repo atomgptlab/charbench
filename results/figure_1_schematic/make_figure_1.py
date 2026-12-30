@@ -447,7 +447,7 @@ def draw_stage_5(page, x, width, top, structures, material):
     height = (top - 9.4 - (STAGE_BOTTOM + 1.2) - 1.0) / 2
     lower, upper = STAGE_BOTTOM + 1.2, STAGE_BOTTOM + 1.2 + height + 1.0
     texts = [(upper, "Population evaluation", "one prediction per\ntest structure using\nargmax token sampling", "ccRMSD"),
-             (lower, "Distributional evaluation", f"{SAMPLES_PER_STRUCTURE} sampled\npredictions per\nstructure", "error histogram")]
+             (lower, "Distributional evaluation", f"{SAMPLES_PER_STRUCTURE} predictions per\nstructure using\nancestral token sampling", "error histogram")]
     for bottom, title, note, measure in texts:
         box(page, inner_x, bottom, inner_width, height, TEAL, fill="white", corner=0.9, line=0.4)
         write(page, inner_x + 1.0, bottom + height - 0.9, title, size=SMALL, va="top", weight="bold")
@@ -464,11 +464,11 @@ def draw_stage_5(page, x, width, top, structures, material):
         page.plot([x_centre, x_centre], [upper + 4.7, upper + 5.6], color=GREY, linewidth=0.7)
 
     # Distributional evaluation: one crystal with faded copies around it, and a histogram of errors.
-    x_centre, y_centre = inner_x + inner_width - 9.4, lower + 5.2
-    for dx, dy in [(-1.0, 1.0), (1.0, 1.0), (-1.0, -1.0), (1.0, -1.0)]:
-        draw_crystal(page, faded(material["drawing"], 0.65), x_centre + dx, y_centre + dy, 5.0)
-    draw_crystal(page, material["drawing"], x_centre, y_centre, 5.0)
-    bar_width, bars_left, bars_bottom = 0.6, inner_x + inner_width - 5.7, lower + 1.4
+    x_centre, y_centre = inner_x + inner_width - 8.1, lower + 5.2
+    for dx, dy in [(-0.8, 0.8), (0.8, 0.8), (-0.8, -0.8), (0.8, -0.8)]:
+        draw_crystal(page, faded(material["drawing"], 0.65), x_centre + dx, y_centre + dy, 4.4)
+    draw_crystal(page, material["drawing"], x_centre, y_centre, 4.4)
+    bar_width, bars_left, bars_bottom = 0.6, inner_x + inner_width - 5.3, lower + 1.4
     for number, count in enumerate(HISTOGRAM):
         page.add_patch(Rectangle((bars_left + number * bar_width, bars_bottom), bar_width - 0.1, count * 0.85,
                                  facecolor=TEAL, edgecolor="none"))
