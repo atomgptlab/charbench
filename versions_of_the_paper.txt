@@ -5,7 +5,7 @@
 # versions below, because the runs were made on NVIDIA GB10 GPUs (ARM, CUDA 13).
 #
 # AtomGPT:   https://github.com/atomgptlab/atomgpt   commit 4d7407f (experiment one ran on its ancestor d445bc7)
-# AtomBench: https://github.com/atomgptlab/atombench commit 324ed9d
+# AtomBench: https://github.com/atomgptlab/atombench commit 0e0a16d (branch scoring-module), which scored all 528 runs
 #
 # 1. Fine-tuning and generation, experiment one (Python 3.10)
 accelerate==1.7.0

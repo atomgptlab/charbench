@@ -7,7 +7,7 @@
 #SBATCH --time=2-00:00:00
 #SBATCH --requeue
 #SBATCH --open-mode=append
-#SBATCH --output=/data/ccamp104/repositories/charbench/results/database/%x_%j.out
+#SBATCH --output=/path/to/charbench/results/database/%x_%j.out
 # Scores every run of experiment_1 and experiment_3 with the full AtomBench metric suite
 # (CPU only, no GPU is requested), then rebuilds the SQLite database and checks it.
 # Anything after the file name is the list of experiments, for example:
@@ -23,11 +23,11 @@
 set -uo pipefail
 export CUDA_VISIBLE_DEVICES=
 export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1
-cd /data/ccamp104/repositories/charbench/results/database
-PYTHON=/data/ccamp104/envs/csp-score/bin/python
-# The csp-score environment has an older AtomBench installed from /data/ccamp104/atombench.
+cd /path/to/charbench/results/database
+PYTHON=/path/to/envs/csp-score/bin/python
+# The csp-score environment has an older AtomBench installed from /path/to/atombench.
 # This puts the atombench submodule of this repository in front of it.
-export PYTHONPATH=/data/ccamp104/repositories/charbench/atombench
+export PYTHONPATH=/path/to/charbench/atombench
 
 echo "started $(date) on $(hostname)"
 $PYTHON -W ignore score_with_atombench.py --jobs "$SLURM_CPUS_PER_TASK" "$@"

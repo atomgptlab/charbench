@@ -24,7 +24,7 @@ fails does not stop the others; it is listed at the end and retried by the next 
 
 Needs atombench, pymatgen and average-minimum-distance:
     sbatch score_with_atombench.sbatch          # on atomgptlab03, then ports to the database
-or on the login node /data/ccamp104/envs/csp-score-x86/bin/python.
+or on the login node /path/to/envs/csp-score-x86/bin/python.
 """
 import json
 import math

@@ -21,8 +21,10 @@ dependencies = [
     # the commit d445bc7 used for experiment one, plus the vision and sampling code
     # used for experiments two and three.
     "atomgpt @ git+https://github.com/atomgptlab/atomgpt@4d7407f7c8a31795d3762c5b51d114ac4756f64d",
-    # Scoring of the generated structures (match rate, ccRMSD, lattice errors).
-    "atombench @ git+https://github.com/atomgptlab/atombench@324ed9d1d04ed947788a8435b8fc2e7dcfc76ea3",
+    # Scoring of the generated structures (match rate, ccRMSD, lattice errors). Commit 0e0a16d
+    # (branch scoring-module) has the module atombench.metrics, which scored all 528 runs of the
+    # paper. Each atombench_metrics.json records this commit.
+    "atombench @ git+https://github.com/atomgptlab/atombench@0e0a16dcf69b5d9befe0f1045851cd4743ac7e30",
     "torch",
     "transformers==4.51.3",
     "trl==0.15.2",

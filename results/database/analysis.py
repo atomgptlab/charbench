@@ -3,7 +3,7 @@
     python analysis.py                 # every analysis below, printed and saved to analysis_report.txt
     python analysis.py prompt size     # only these (names are the keys of ANALYSES)
 
-Needs pandas, numpy and scipy: /data/ccamp104/envs/csp-score-x86/bin/python on the login node.
+Needs pandas, numpy and scipy: /path/to/envs/csp-score-x86/bin/python on the login node.
 
 The analyses, each a function that takes the open database and returns text:
 
