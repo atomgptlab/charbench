@@ -60,6 +60,33 @@ AtomGPT and AtomBench are installed from `pyproject.toml` and pinned to the comm
 AtomGPT commit `4d7407f` contains commit `d445bc7`, which ran experiment one, together with the vision and
 sampling code of experiments two and three.
 
+## Quick start: train a model and write leaderboard files
+
+`scripts/train_and_predict.py` runs one benchmark end to end from Hugging Face. It downloads a dataset
+configuration from [knc6/characterizationbench](https://huggingface.co/datasets/knc6/characterizationbench),
+fine-tunes a base model from Hugging Face with AtomGPT using the settings of the paper, generates a structure for
+every test material, and writes the seven files of the corresponding
+[JARVIS-Leaderboard](https://github.com/atomgptlab/jarvis_leaderboard) AtomGen benchmark
+(`AI-AtomGen-<probe>-<dataset>-test-rmse.csv.zip` and the six lattice-parameter `...-test-mae.csv.zip` files).
+
+```bash
+# Qwen3-4B on XRD with formula, space group and pattern (experiment one, dft_3d_small_diffract)
+python scripts/train_and_predict.py --config xrd-formula_signal_spg \
+    --model unsloth/Qwen3-4B-unsloth-bnb-4bit --out runs/qwen3_4b_xrd
+
+# the full JARVIS-DFT XRD benchmark (dft_3d_diffract: 73,374 train / 8,152 test)
+python scripts/train_and_predict.py --config dft_3d_diffract \
+    --model unsloth/Qwen3-4B-unsloth-bnb-4bit --out runs/qwen3_4b_xrd_full
+
+# only convert an existing predictions.csv into leaderboard files
+python scripts/train_and_predict.py --config dft_3d_diffract --out runs/qwen3_4b_xrd_full --leaderboard-only
+```
+
+It needs one GPU. Any text configuration works (`<modality>-<prompt>`, `exp2-<modality>-text-<prompt>`,
+`dft_3d_diffract`, `dft_3d_edos`), with any base model that AtomGPT supports, for example the Qwen3 and Gemma-3
+models of the paper (`unsloth/gemma-3-12b-it-unsloth-bnb-4bit`, ...). Copy the seven zip files and a
+`metadata.json` into `jarvis_leaderboard/contributions/<your_method>/` to submit them.
+
 ## Data
 
 The datasets for every experiment are on Hugging Face:
@@ -100,6 +127,7 @@ results/
   compute_cost/              GPU hours per run and per model
   figure_*/                  scripts and tabulated data of each figure
   full_model_registry.json   every fine-tuned model with its run settings
+scripts/train_and_predict.py dataset download, fine-tuning and leaderboard files in one command
 pyproject.toml               dependencies
 ```
 
