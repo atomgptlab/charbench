@@ -1,0 +1,100 @@
+{
+	"nqr": {
+		"textual": {
+			"exists": true,
+			"name": "nqrgpt_dft_nosg",
+			"num_entries": 10962,
+			"nosg": true
+		},
+		"visual": {
+			"exists": true,
+			"name": "spectragpt-vlm-nqr",
+			"num_entries": 10962,
+			"nosg": true
+		}
+	},
+	"ir": {
+		"textual": {
+			"exists": true,
+			"name": "irgpt_dft_nosg",
+			"num_entries": 4325,
+			"nosg": true
+		},
+		"visual": {
+			"exists": true,
+			"name": "spectragpt-vlm-ir",
+			"num_entries": 4325,
+			"nosg": true
+		}
+	},
+	"raman": {
+		"textual": {
+			"exists": true,
+			"name": "ramangpt_dft_nosg",
+			"num_entries": 5074,
+			"nosg": true
+		},
+		"visual": {
+			"exists": true,
+			"name": "spectragpt-vlm-raman",
+			"num_entries": 5074,
+			"nosg": true
+		}
+	},
+	"ins": {
+		"textual": {
+			"exists": true,
+			"name": "insgpt_dft_nosg",
+			"num_entries": 14244,
+			"nosg": true
+		},
+		"visual": {
+			"exists": true,
+			"name": "spectragpt-vlm-ins",
+			"num_entries": 14244,
+			"nosg": true
+		}
+	},
+	"uvvis": {
+		"textual": {
+			"exists": true,
+			"name": "uvvisgpt_dft_nosg",
+			"num_entries": 7056,
+			"nosg": true
+		},
+		"visual": {
+			"exists": true,
+			"name": "spectragpt-vlm-uvvis",
+			"num_entries": 7056,
+			"nosg": true
+		}
+	},
+	"xrd": {
+		"textual": {
+			"exists": true,
+			"name": "diffractgpt_jarvis_dft",
+			"num_entries": 75997,
+			"nosg": true
+		},
+		"visual": {
+			"exists": true,
+			"name": "diffractgpt-vlm",
+			"num_entries": 81526,
+			"nosg": true
+		}
+	},
+	"stem": {
+		"textual": {
+			"exists": false,
+			"name": null,
+			"num_entries": null,
+			"nosg": null
+		},
+		"visual": {
+			"exists": true,
+			"name": "microscopygpt_jarvisdft_2d",
+			"num_entries": 1103,
+			"nosg": true
+		}
+	}
+}

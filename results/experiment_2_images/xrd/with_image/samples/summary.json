@@ -1,0 +1,30 @@
+{
+    "finished": "2026-12-23T14:21:25-0500",
+    "config_name": "/data/ccamp104/repositories/charbench/results/experiment_3/qwen/vlm_image/xrd/formula_signal/config.json",
+    "model_name": "unsloth/Qwen3-VL-8B-Instruct-unsloth-bnb-4bit",
+    "trained_weights": "/data/ccamp104/repositories/charbench/results/experiment_3/qwen/vlm_image/xrd/formula_signal/run/lora_model",
+    "dataset": "/data/ccamp104/repositories/charbench/datasets/experiment_3/xrd/image/formula_signal",
+    "image_in_prompt": true,
+    "sampling": "do_sample=True, temperature=1.0, top_k=0, top_p=1.0",
+    "seed": 676767,
+    "num_parsed_wanted": 100,
+    "max_outputs": 200,
+    "max_new_tokens": 461,
+    "gen_batch_size": 8,
+    "crashed_batches": 0,
+    "materials_with_too_few_parsed": [],
+    "materials": {
+        "JVASP-19679": {
+            "outputs": 100,
+            "parsed": 100
+        },
+        "JVASP-1008": {
+            "outputs": 100,
+            "parsed": 100
+        },
+        "JVASP-34498": {
+            "outputs": 100,
+            "parsed": 100
+        }
+    }
+}

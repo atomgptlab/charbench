@@ -1,0 +1,173 @@
+{
+ "ir": {
+  "id": "JVASP-20901",
+  "formula": "BPO4",
+  "n_atoms_in_the_dataset_cell": 6,
+  "elements": {
+   "B": [
+    1.0,
+    0.7825,
+    0.7825
+   ],
+   "P": [
+    1.0,
+    0.6265,
+    0.25
+   ],
+   "O": [
+    1.0,
+    0.2883,
+    0.2883
+   ]
+  }
+ },
+ "raman": {
+  "id": "mp-3252",
+  "formula": "SrTe3O8",
+  "n_atoms_in_the_dataset_cell": 24,
+  "elements": {
+   "Sr": [
+    0.25,
+    1.0,
+    0.25
+   ],
+   "Te": [
+    0.8732,
+    0.6085,
+    0.25
+   ],
+   "O": [
+    1.0,
+    0.2883,
+    0.2883
+   ]
+  }
+ },
+ "ins": {
+  "id": "JVASP-10",
+  "formula": "VSe2",
+  "n_atoms_in_the_dataset_cell": 3,
+  "elements": {
+   "V": [
+    0.7383,
+    0.7383,
+    0.7532
+   ],
+   "Se": [
+    1.0,
+    0.7232,
+    0.25
+   ]
+  }
+ },
+ "uvvis": {
+  "id": "JVASP-1372",
+  "formula": "AlAs",
+  "n_atoms_in_the_dataset_cell": 2,
+  "elements": {
+   "Al": [
+    0.8117,
+    0.7383,
+    0.7383
+   ],
+   "As": [
+    0.8057,
+    0.6265,
+    0.9175
+   ]
+  }
+ },
+ "edos": {
+  "id": "JVASP-90856",
+  "formula": "TiCuSiAs",
+  "n_atoms_in_the_dataset_cell": 8,
+  "elements": {
+   "Ti": [
+    0.8117,
+    0.8207,
+    0.835
+   ],
+   "Cu": [
+    0.838,
+    0.6265,
+    0.4
+   ],
+   "Si": [
+    0.9557,
+    0.838,
+    0.7203
+   ],
+   "As": [
+    0.8057,
+    0.6265,
+    0.9175
+   ]
+  }
+ },
+ "xrd": {
+  "id": "JVASP-38802",
+  "formula": "Nd2AgIr",
+  "n_atoms_in_the_dataset_cell": 4,
+  "elements": {
+   "Nd": [
+    0.835,
+    1.0,
+    0.835
+   ],
+   "Ag": [
+    0.8147,
+    0.8147,
+    0.8147
+   ],
+   "Ir": [
+    0.3175,
+    0.4968,
+    0.6468
+   ]
+  }
+ },
+ "nqr": {
+  "id": "JVASP-15992",
+  "formula": "Zr3Cu4Si2",
+  "n_atoms_in_the_dataset_cell": 9,
+  "elements": {
+   "Zr": [
+    0.685,
+    0.9085,
+    0.9085
+   ],
+   "Cu": [
+    0.838,
+    0.6265,
+    0.4
+   ],
+   "Si": [
+    0.9557,
+    0.838,
+    0.7203
+   ]
+  }
+ },
+ "stem": {
+  "id": "MoSSe-de7ac5fc6945_1x1x1_001",
+  "formula": "MoSeS",
+  "n_atoms_in_the_dataset_cell": 3,
+  "elements": {
+   "Mo": [
+    0.4968,
+    0.7825,
+    0.7825
+   ],
+   "S": [
+    1.0,
+    1.0,
+    0.391
+   ],
+   "Se": [
+    1.0,
+    0.7232,
+    0.25
+   ]
+  }
+ }
+}

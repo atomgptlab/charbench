@@ -1,0 +1,134 @@
+# CharacterizationBench
+
+CharacterizationBench is a benchmark of large language models (LLMs) and vision language models (VLMs) for
+**crystal-structure prediction (CSP) from simulated characterization data**. Given a chemical formula and,
+optionally, the space group and a spectrum, diffraction pattern or STEM image, a fine-tuned model generates the
+full crystal structure: lattice lengths, angles, atom types and fractional coordinates.
+
+This repository holds the code that builds the datasets, fine-tunes and evaluates the models, and makes the
+figures and tables of the paper. It also holds the tabulated results behind those figures and tables.
+
+- **Paper:** *A Benchmark of Language Models for Crystal-Structure Prediction from Simulated Characterization Data*,
+  C. R. Campbell, A. Ajith, A. Waje, J. Lee, K. Choudhary (2026).
+- **Datasets:** [knc6/characterizationbench](https://huggingface.co/datasets/knc6/characterizationbench) on Hugging Face
+- **Leaderboard:** [JARVIS-Leaderboard, AtomGen](https://atomgptlab.github.io/jarvis_leaderboard/AI/AtomGen/)
+- **Fine-tuning:** [AtomGPT](https://github.com/atomgptlab/atomgpt) · **Scoring:** [AtomBench](https://github.com/atomgptlab/atombench)
+
+## The benchmark
+
+Eight modalities, each a dataset that pairs crystal structures with simulated characterization data:
+
+| Modality | Train | Val | Test |
+|---|---:|---:|---:|
+| Nuclear quadrupole resonance (NQR) | 8,769 | 1,096 | 1,097 |
+| Infrared spectroscopy (IR) | 3,844 | 480 | 481 |
+| Raman spectroscopy | 4,059 | 507 | 508 |
+| Inelastic neutron scattering (INS) | 11,395 | 1,424 | 1,425 |
+| UV–Vis absorption | 5,644 | 705 | 707 |
+| Electronic density of states (eDOS) | 12,800 | 1,600 | 1,600 |
+| X-ray diffraction (XRD) | 12,800 | 1,600 | 1,600 |
+| Scanning transmission electron microscopy (STEM) | 2,805 | 350 | 352 |
+
+Each modality is run with four prompts: `formula`, `formula_spg` (+ space group), `formula_signal` (+ the signal)
+and `formula_signal_spg` (both).
+
+| Experiment in the paper | Question | Runs | Code |
+|---|---|---:|---|
+| One | Effect of the space group, of each modality, and of model size (Qwen3 0.6B–14B, Gemma-3 270M–12B) | 288 | `results/experiment_1/` |
+| Two | Signal as text versus as an image (Qwen3 / Qwen3-VL, Llama-3.1 / Llama-3.2-Vision, Mistral-Nemo / Pixtral) | 240 | `results/experiment_3/` |
+| Three | Distributions of sampled structures | — | `results/experiment_2/`, `results/experiment_2_images/` |
+
+> The folder names follow the order in which the experiments were run, not the numbering of the paper:
+> `results/experiment_3/` is experiment **two** of the paper and `results/experiment_2/` is experiment **three**.
+
+All runs: LoRA (r = 16, α = 16) on 4-bit base models, AdamW 8-bit, up to 50 epochs, early stopping on the ccRMSD of
+50 validation records (checked every half epoch, patience 4), and greedy decoding on the test set. The 528
+fine-tuning runs took 2,674 GPU hours on NVIDIA GB10 GPUs.
+
+## Installation
+
+```bash
+git clone https://github.com/atomgptlab/charbench
+cd charbench
+conda create -n charbench python=3.10 -y
+conda activate charbench
+pip install -e .              # installs AtomGPT and AtomBench at the commits used in the paper
+pip install -e ".[render]"    # optional: OVITO, for the crystal drawings in the figures
+```
+
+AtomGPT and AtomBench are installed from `pyproject.toml` and pinned to the commits that produced the paper.
+AtomGPT commit `4d7407f` contains commit `d445bc7`, which ran experiment one, together with the vision and
+sampling code of experiments two and three.
+
+## Data
+
+The datasets for every experiment are on Hugging Face:
+
+```python
+from datasets import load_dataset
+
+# Experiment one: <modality>-<prompt>
+ds = load_dataset("knc6/characterizationbench", "xrd-formula_signal_spg")
+
+# Experiment two: exp2-<modality>-<text|image>-<prompt>
+ds = load_dataset("knc6/characterizationbench", "exp2-stem-image-formula_signal")
+```
+
+Each record has an `id` (the JARVIS identifier), the `instruction` and `input` of the prompt, and the target
+structure as text in `output`. The image configurations also have an `image` column. Except for STEM, the splits
+of experiment one match the JARVIS-Leaderboard benchmarks `dft_3d_nqr`, `dft_3d_ir`, `ramandb_raman`,
+`dft_3d_ins`, `dft_3d_uvvis`, `dft_3d_small_edos` and `dft_3d_small_diffract`.
+
+To rebuild the datasets from the source data instead, see `datasets/` (`hugging_face_source/download.py`,
+`experiment_1/make_alpaca_datasets.py` and `experiment_3/make_datasets.py`).
+
+## Repository layout
+
+```
+datasets/
+  hugging_face_source/       download of the source datasets (map.json lists them)
+  experiment_1/              prompts of experiment one
+  experiment_3/              text and image prompts of experiment two
+  crystal_pattern_pairs/     simulated patterns used by the figures
+results/
+  experiment_1/              job files, GPU benchmark and submission of experiment one
+  experiment_3/              job files, submission and scoring of experiment two
+  experiment_2/              sampling and scoring of experiment three
+  experiment_2_images/       sampling with and without the image (XRD and STEM)
+  compiled_runs/             finds every finished run and scores its predictions
+  database/                  scores of all runs, statistics and the tables of the paper
+  compute_cost/              GPU hours per run and per model
+  figure_*/                  scripts and tabulated data of each figure
+  full_model_registry.json   every fine-tuned model with its run settings
+pyproject.toml               dependencies
+```
+
+## Reproducing the paper
+
+1. **Fine-tune.** Each `results/experiment_*` folder has a `make_*` script that writes one run directory
+   (`config.json` and a Slurm `train.sbatch`) per model, modality and prompt, and a `submit_*` script that queues
+   the runs. A run fine-tunes with `atomgpt_inverse_train --config_name config.json` and writes its test
+   predictions.
+2. **Score.** `results/compiled_runs/score_runs.py` and `results/database/score_with_atombench.py` score the
+   predictions with AtomBench (match rate, ccRMSD, lattice errors). `results/database/port_scores.py` collects
+   them into an SQLite database.
+3. **Figures and tables.** `results/figure_*/make_figure_*.py` and `results/database/make_*_tables.py` write the
+   figures and LaTeX tables. Their tabulated inputs (`*.json`, `*.csv`) are committed, so the figures can be
+   redrawn without retraining.
+
+The Slurm scripts and some default paths refer to the cluster where the runs were made (`/data/...`). Change
+them to your own paths before running.
+
+## Citation
+
+```bibtex
+@article{campbell2026characterizationbench,
+  title   = {A Benchmark of Language Models for Crystal-Structure Prediction from Simulated Characterization Data},
+  author  = {Campbell, Charles Rhys and Ajith, Akshaya and Waje, Anuj and Lee, Jaehyung and Choudhary, Kamal},
+  year    = {2026}
+}
+```
+
+## License
+
+Code: [MIT](LICENSE). Datasets: CC BY 4.0 (see the Hugging Face dataset card).

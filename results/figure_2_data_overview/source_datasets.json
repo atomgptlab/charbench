@@ -1,0 +1,439 @@
+{
+  "title": "Crystal-spectrum source datasets for CharacterizationBench",
+  "compiled": "2026-11-26",
+  "compiled_by": "Claude (read-only search; nothing was downloaded)",
+  "purpose": "Locate the structured crystal + full-signal files that the Alpaca prompt constructors read, as opposed to the Hugging Face Alpaca datasets (peak lists only) that the models were fine-tuned on.",
+  "field_definitions": {
+    "crystal_property_pairs_included": "true if every record of the file holds both the crystal structure and the full signal used by this modality (binned spectrum, line list, pattern or image). false if one of the two is missing or must be computed. null if the file could not be inspected and nothing reliable indicates its contents.",
+    "pairs_verified": "true only if the record fields were actually read (jq on the cluster, or feature names from the Hugging Face API). false means the value of crystal_property_pairs_included is inferred; see pairs_basis.",
+    "access": "public = shipped by the authors; cluster = readable by ccamp104 on the HPC; closed = named by the build scripts but not readable by ccamp104.",
+    "role": "shipped = the crystal-signal dataset itself; upstream = data it was derived from; alpaca = prompt dataset, listed only where it is the sole on-disk carrier of the signal.",
+    "materials_in_paper": "Total row of Table tab:splits in paper/main.tex."
+  },
+  "modalities": {
+    "ir": {
+      "name": "Infrared spectroscopy",
+      "materials_in_paper": 4805,
+      "cited_in_tab_inverse": ["choudhary2020dfptir"],
+      "source_paper": "npj Comput. Mater. 6, 64 (2020), doi:10.1038/s41524-020-0337-2",
+      "signal": "200 bins, 0-2000 cm^-1, Lorentzian FWHM 12 cm^-1, non-negative, unit-max normalised (per Kamal's notes)",
+      "built_from": "JARVIS-DFT XML <ir_intensity> per-mode peaks (per Kamal's notes)",
+      "public_pairs_exist": true,
+      "readable_cluster_pairs_exist": true,
+      "sources": [
+        {
+          "label": "figshare: ALIGNN2 dataset: ir_alignn",
+          "access": "public",
+          "role": "shipped",
+          "doi": "10.6084/m9.figshare.33325287",
+          "url": "https://doi.org/10.6084/m9.figshare.33325287",
+          "version": "v2",
+          "published": "2026-08-25",
+          "license": "CC BY 4.0",
+          "files": [
+            {"name": "ir_id_prop.json.zip", "size_mb": 3, "download_url": "https://ndownloader.figshare.com/files/67810092"},
+            {"name": "ir_alignn.zip", "size_mb": 3, "download_url": "https://ndownloader.figshare.com/files/67810050"}
+          ],
+          "loader": "jarvis.db.figshare.data('ir_alignn') -- only on the develop branch of github.com/atomgptlab/jarvis, not in installed jarvis-tools 2026.6.12",
+          "crystal_property_pairs_included": true,
+          "pairs_verified": false,
+          "pairs_basis": "Not downloaded. Inferred from the file name ir_id_prop.json, which matches the cluster copy whose records are {jid, atoms, target[200]}. Not byte-compared."
+        },
+        {
+          "label": "GitHub: jarvis_leaderboard benchmark irdb_ir",
+          "access": "public",
+          "role": "shipped",
+          "url": "https://github.com/atomgptlab/jarvis_leaderboard/blob/main/jarvis_leaderboard/benchmarks/AI/Spectra/irdb_ir.json.zip",
+          "files": [{"name": "irdb_ir.json.zip", "size_mb": 1.9}],
+          "format": "{train: {jid: 'v;v;...'}, val: {...}, test: {...}}",
+          "crystal_property_pairs_included": false,
+          "pairs_verified": false,
+          "pairs_basis": "Not downloaded. Format taken from Kamal's build script: spectra and split keyed by jid, no structures. Structures join on jid to dft_3d."
+        },
+        {
+          "label": "cluster: prebuilt ir_id_prop.json",
+          "access": "cluster",
+          "role": "shipped",
+          "path": "/data/kchoudh2/extra_smooth/prebuilt/ir_id_prop.json",
+          "size_mb": 13.8,
+          "n_records": 4805,
+          "record_fields": {"jid": "string", "atoms": "jarvis Atoms dict", "target": "list of 200 floats"},
+          "crystal_property_pairs_included": true,
+          "pairs_verified": true,
+          "pairs_basis": "Read with jq."
+        },
+        {
+          "label": "cluster: irdb.json",
+          "access": "cluster",
+          "role": "shipped",
+          "path": "/data/kchoudh2/work/alignn2026/datasets_build/irdb.json",
+          "size_mb": 13.8,
+          "n_records": 4805,
+          "record_fields": {"jid": "string", "atoms": "jarvis Atoms dict", "ir": "list of 200 floats"},
+          "crystal_property_pairs_included": true,
+          "pairs_verified": true,
+          "pairs_basis": "Read with jq."
+        },
+        {
+          "label": "closed: jarvisdb_uploads/ir.json",
+          "access": "closed",
+          "role": "shipped",
+          "path": "/data/kchoudh2/work/jarvisdb_uploads/ir.json",
+          "note": "Read by the image-dataset constructor with key 'ir'.",
+          "crystal_property_pairs_included": null,
+          "pairs_verified": false,
+          "pairs_basis": "Cannot be read."
+        }
+      ],
+      "prompt_constructor": {"path": "/data/kchoudh2/IRGPT/build_ir_data.py", "access": "closed"}
+    },
+    "raman": {
+      "name": "Raman spectroscopy",
+      "materials_in_paper": 5074,
+      "cited_in_tab_inverse": ["choudhary2020dfptir", "abel_ramangpt_2026"],
+      "source_paper": "RamanGPT, arXiv:2606.03764; upstream Computational Raman Database, Sci. Data 10, 80 (2023), doi:10.1038/s41597-023-01988-5",
+      "signal": "200 bins, 50-1000 cm^-1, unit-max normalised",
+      "built_from": "Computational Raman Database (5,099 materials, Materials Project ids)",
+      "public_pairs_exist": true,
+      "readable_cluster_pairs_exist": true,
+      "sources": [
+        {
+          "label": "figshare: ALIGNN2 dataset: raman_alignn",
+          "access": "public",
+          "role": "shipped",
+          "doi": "10.6084/m9.figshare.33325290",
+          "url": "https://doi.org/10.6084/m9.figshare.33325290",
+          "version": "v2",
+          "published": "2026-08-25",
+          "license": "CC BY 4.0",
+          "files": [
+            {"name": "raman_id_prop.json.zip", "size_mb": 10, "download_url": "https://ndownloader.figshare.com/files/67810095"},
+            {"name": "raman_alignn.zip", "size_mb": 10, "download_url": "https://ndownloader.figshare.com/files/67810053"}
+          ],
+          "loader": "jarvis.db.figshare.data('raman_alignn') -- only on the develop branch of github.com/atomgptlab/jarvis",
+          "crystal_property_pairs_included": true,
+          "pairs_verified": false,
+          "pairs_basis": "Not downloaded. Inferred from the file name raman_id_prop.json, which matches the cluster copy whose records are {jid, atoms, target[200]}. Not byte-compared."
+        },
+        {
+          "label": "Hugging Face: knc6/ramangpt_dft, config 'forward'",
+          "access": "public",
+          "role": "shipped",
+          "url": "https://huggingface.co/datasets/knc6/ramangpt_dft",
+          "files": [
+            {"name": "forward/train-00000-of-00001.parquet"},
+            {"name": "forward/validation-00000-of-00001.parquet"},
+            {"name": "forward/test-00000-of-00001.parquet"},
+            {"name": "raw/forward_alignn_data.tar.gz"},
+            {"name": "raw/ids_train_val_test.json"}
+          ],
+          "record_fields": {"id": "string", "formula": "string", "poscar": "string", "raman": "spectrum"},
+          "splits": {"train": 4073, "validation": 509, "test": 509},
+          "note": "Totals 5,091, not the 5,074 used in the paper. The 'inverse' config of the same repo is the Alpaca set.",
+          "crystal_property_pairs_included": true,
+          "pairs_verified": true,
+          "pairs_basis": "Feature names and split sizes read from the Hugging Face API; rows not inspected."
+        },
+        {
+          "label": "figshare: Computational Raman Database data (ramandb)",
+          "access": "public",
+          "role": "upstream",
+          "doi": "10.6084/m9.figshare.29458907",
+          "url": "https://doi.org/10.6084/m9.figshare.29458907",
+          "version": "v1",
+          "published": "2025-07-02",
+          "license": "CC BY 4.0",
+          "files": [{"name": "ramandb.json.zip", "size_mb": 13, "download_url": "https://ndownloader.figshare.com/files/55928318"}],
+          "loader": "jarvis.db.figshare.data('ramandb') -- in installed jarvis-tools 2026.6.12",
+          "crystal_property_pairs_included": false,
+          "pairs_verified": false,
+          "pairs_basis": "Not downloaded. Kamal's notes say it holds structures and per-mode frequencies; the 200-bin spectrum used in the paper is produced from it by preprocessing."
+        },
+        {
+          "label": "cluster: prebuilt raman_id_prop.json",
+          "access": "cluster",
+          "role": "shipped",
+          "path": "/data/kchoudh2/extra_smooth/prebuilt/raman_id_prop.json",
+          "size_mb": 27.9,
+          "n_records": 5074,
+          "record_fields": {"jid": "string (Materials Project id, e.g. mp-3252)", "atoms": "jarvis Atoms dict", "target": "list of 200 floats"},
+          "crystal_property_pairs_included": true,
+          "pairs_verified": true,
+          "pairs_basis": "Read with jq."
+        },
+        {
+          "label": "closed: jarvisdb_uploads/raman.json",
+          "access": "closed",
+          "role": "shipped",
+          "path": "/data/kchoudh2/work/jarvisdb_uploads/raman.json",
+          "note": "Read by the image-dataset constructor with key 'raman_intensity'.",
+          "crystal_property_pairs_included": null,
+          "pairs_verified": false,
+          "pairs_basis": "Cannot be read."
+        }
+      ],
+      "prompt_constructor": {"path": "/data/kchoudh2/RamanGPT/build_raman_data.py", "access": "closed"}
+    },
+    "uvvis": {
+      "name": "UV-Vis absorption (TBmBJ dielectric function, imaginary part, xx)",
+      "materials_in_paper": 7056,
+      "cited_in_tab_inverse": ["choudhary2020dfptir"],
+      "source_paper": "Sci. Data 5, 180082 (2018), doi:10.1038/sdata.2018.82 (bib key choudhary2018optoelec; not the key cited in the table)",
+      "signal": "300 bins, 0-15 eV, 0.05 eV step; only materials with mbj_bandgap >= 0.05 eV (per Kamal's script)",
+      "built_from": "JARVIS-DFT TBmBJ optical calculations; dataset name 'mbjdiel'",
+      "public_pairs_exist": false,
+      "readable_cluster_pairs_exist": true,
+      "sources": [
+        {
+          "label": "GitHub: jarvis_leaderboard benchmark mbjdiel_dielectric",
+          "access": "public",
+          "role": "shipped",
+          "url": "https://github.com/atomgptlab/jarvis_leaderboard/blob/main/jarvis_leaderboard/benchmarks/AI/Spectra/mbjdiel_dielectric.json.zip",
+          "files": [{"name": "mbjdiel_dielectric.json.zip", "size_mb": 4.2}],
+          "format": "{train: {jid: 'v;v;...'}, val: {...}, test: {...}}",
+          "crystal_property_pairs_included": false,
+          "pairs_verified": false,
+          "pairs_basis": "Not downloaded. Format taken from Kamal's build script: spectra and split keyed by jid, no structures. Structures join on jid to dft_3d."
+        },
+        {
+          "label": "cluster: prebuilt diel_id_prop.json",
+          "access": "cluster",
+          "role": "shipped",
+          "path": "/data/kchoudh2/extra_smooth/prebuilt/diel_id_prop.json",
+          "size_mb": 27.8,
+          "n_records": 7056,
+          "record_fields": {"jid": "string", "atoms": "jarvis Atoms dict", "target": "list of 300 floats"},
+          "crystal_property_pairs_included": true,
+          "pairs_verified": true,
+          "pairs_basis": "Read with jq."
+        },
+        {
+          "label": "closed: jarvisdb_uploads/dielectric.json",
+          "access": "closed",
+          "role": "shipped",
+          "path": "/data/kchoudh2/work/jarvisdb_uploads/dielectric.json",
+          "note": "Read by the image-dataset constructor with key 'dielectric'.",
+          "crystal_property_pairs_included": null,
+          "pairs_verified": false,
+          "pairs_basis": "Cannot be read."
+        },
+        {
+          "label": "closed: mbjdiel.json",
+          "access": "closed",
+          "role": "shipped",
+          "path": "/data/kchoudh2/work/alignn2026/diel_train/mbjdiel.json",
+          "note": "Kamal's script describes it as a list of {jid, atoms, dielectric[300]} and uploads it to figshare project 100325 as a draft; it is not in that project's public listing.",
+          "crystal_property_pairs_included": true,
+          "pairs_verified": false,
+          "pairs_basis": "Cannot be read. Value taken from the description string in Kamal's upload script."
+        }
+      ],
+      "searched_without_result": "figshare API search for 'mbjdiel' and 'TBmBJ dielectric function' returned no records. 'ALIGNN2 dataset: multitask_eps' (10.6084/m9.figshare.33325281) is the scalar dielectric-constant set, not this spectrum.",
+      "prompt_constructor": {"path": "/data/kchoudh2/UVVisGPT/build_uvvis_data.py", "access": "closed"}
+    },
+    "ins": {
+      "name": "Inelastic neutron scattering",
+      "materials_in_paper": 14244,
+      "cited_in_tab_inverse": ["choudhary2020dfptir", "choudhary2018elastic", "alignn2026"],
+      "source_paper": "Phys. Rev. B 98, 014107 (2018), doi:10.1103/PhysRevB.98.014107; ALIGNN 2.0, arXiv:2609.19487",
+      "signal": "200 bins, 0-1000 cm^-1",
+      "built_from": "'pdos_elast' field of the JARVIS edos_pdos dataset (per Kamal's notes)",
+      "caveat": "Kamal's notes call this a plain phonon-DOS proxy for INS; the neutron-weighted rebuild (euphonic, slurm job 955) timed out. The paper says 'neutron-weighted phonon DOS'.",
+      "public_pairs_exist": false,
+      "readable_cluster_pairs_exist": true,
+      "sources": [
+        {
+          "label": "cluster: ins_elasticdb.json",
+          "access": "cluster",
+          "role": "shipped",
+          "path": "/data/kchoudh2/work/alignn2026/datasets_build/ins_elasticdb.json",
+          "size_mb": 45.8,
+          "n_records": 14244,
+          "record_fields": {"jid": "string", "atoms": "jarvis Atoms dict", "ins_dos": "list of 200 floats"},
+          "note": "This exact path is what the image-dataset constructor reads for INS.",
+          "crystal_property_pairs_included": true,
+          "pairs_verified": true,
+          "pairs_basis": "Read with jq."
+        },
+        {
+          "label": "figshare: Electronic and phonon density of states (edos_pdos)",
+          "access": "public",
+          "role": "upstream",
+          "doi": "10.6084/m9.figshare.14745327",
+          "url": "https://doi.org/10.6084/m9.figshare.14745327",
+          "version": "v3",
+          "published": "2021-08-19",
+          "license": "CC BY 4.0",
+          "files": [{"name": "edos-up_pdos-elast_interp-8-18-2021.json.zip", "size_mb": 147, "download_url": "https://ndownloader.figshare.com/files/29216859"}],
+          "loader": "jarvis.db.figshare.data('edos_pdos') -- in installed jarvis-tools 2026.6.12",
+          "crystal_property_pairs_included": null,
+          "pairs_verified": false,
+          "pairs_basis": "Not downloaded. Holds the pdos_elast vector per jid; whether each record also carries the structure was not checked."
+        }
+      ],
+      "searched_without_result": "figshare API search for 'ins_elasticdb' and 'inelastic neutron JARVIS' returned no records. 'ALIGNN2 dataset: pdos_alignn' (10.6084/m9.figshare.33325299) is a 4,559-material phonon-DOS set per the ALIGNN 2.0 paper, not this 14,244-material set.",
+      "prompt_constructor": {"path": "/data/kchoudh2/INSGPT/scripts/build_ins_data.py", "access": "closed"}
+    },
+    "nqr": {
+      "name": "Nuclear quadrupole resonance",
+      "materials_in_paper": 10962,
+      "cited_in_tab_inverse": ["choudhary2020dfptir", "choudhary2020efg"],
+      "source_paper": "Sci. Data 7, 362 (2020), doi:10.1038/s41597-020-00707-8",
+      "signal": "per-site line list (nucleus, frequency in MHz); not a binned spectrum",
+      "built_from": "'efg' field of JARVIS-DFT dft_3d; NQR frequencies are computed at build time",
+      "public_pairs_exist": false,
+      "readable_cluster_pairs_exist": false,
+      "sources": [
+        {
+          "label": "figshare: JARVIS-DFT 3D dataset (dft_3d)",
+          "access": "public",
+          "role": "upstream",
+          "doi": "10.6084/m9.figshare.6815699",
+          "url": "https://doi.org/10.6084/m9.figshare.6815699",
+          "version": "v11",
+          "published": "2026-05-09",
+          "license": "CC BY 4.0",
+          "files": [{"name": "jdft_3d-9-24-2025.json", "download_url": "https://ndownloader.figshare.com/files/64391379"}],
+          "loader": "jarvis.db.figshare.data('dft_3d') -- in installed jarvis-tools 2026.6.12",
+          "crystal_property_pairs_included": false,
+          "pairs_verified": false,
+          "pairs_basis": "Not downloaded. Per build_nqr_data.py each record has the structure and the raw EFG tensors; the NQR line list itself is not stored and must be computed."
+        },
+        {
+          "label": "cluster: Alpaca dataset nqrgpt_dft_nosg",
+          "access": "cluster",
+          "role": "alpaca",
+          "path": "/data/ccamp104/repositories/charbench/datasets/hugging_face_source/nqrgpt_dft_nosg",
+          "record_fields": {"id": "string", "instruction": "string", "input": "prompt text with up to 20 NQR lines", "output": "structure text"},
+          "splits": {"train": 9865, "validation": 548, "test": 549},
+          "crystal_property_pairs_included": false,
+          "pairs_verified": true,
+          "pairs_basis": "Feature names read from dataset_info.json. Lines and structure are present only as prompt text, not as structured fields."
+        },
+        {
+          "label": "closed: nqr_split",
+          "access": "closed",
+          "role": "shipped",
+          "path": "/data/kchoudh2/NQRGPT/data/nqr_split/{train,val,test}.json",
+          "crystal_property_pairs_included": null,
+          "pairs_verified": false,
+          "pairs_basis": "Cannot be read."
+        }
+      ],
+      "prompt_constructor": {"path": "/data/ccamp104/repositories/charbench/paper/figures/scripts/build_nqr_data.py", "access": "cluster", "note": "Copy in the paper repo; reads data('dft_3d') and writes the splits. Kamal's original is /data/kchoudh2/NQRGPT/scripts/build_nqr_data.py (closed)."}
+    },
+    "xrd": {
+      "name": "X-ray diffraction",
+      "materials_in_paper": 82526,
+      "cited_in_tab_inverse": ["choudhary2025diffractgpt"],
+      "source_paper": "J. Phys. Chem. Lett. 16, 2110 (2025), doi:10.1021/acs.jpclett.4c03137",
+      "signal": "simulated powder pattern, Cu K-alpha, Gaussian-broadened",
+      "built_from": "JARVIS-DFT dft_3d structures; patterns simulated with jarvis-tools at build time",
+      "public_pairs_exist": false,
+      "readable_cluster_pairs_exist": false,
+      "sources": [
+        {
+          "label": "figshare: JARVIS-DFT 3D dataset (dft_3d)",
+          "access": "public",
+          "role": "upstream",
+          "doi": "10.6084/m9.figshare.6815699",
+          "url": "https://doi.org/10.6084/m9.figshare.6815699",
+          "version": "v11",
+          "published": "2026-05-09",
+          "license": "CC BY 4.0",
+          "files": [{"name": "jdft_3d-9-24-2025.json", "download_url": "https://ndownloader.figshare.com/files/64391379"}],
+          "loader": "jarvis.db.figshare.data('dft_3d')",
+          "crystal_property_pairs_included": false,
+          "pairs_verified": false,
+          "pairs_basis": "Not downloaded. Structures only; no diffraction pattern is stored."
+        }
+      ],
+      "prompt_constructor": {
+        "path": "/data/ccamp104/repositories/charbench/atomgpt/atomgpt/scripts/diffractgpt/dataset_atomgpt_spectra.py",
+        "access": "cluster",
+        "note": "Reads data('dft_3d'); smooth_xrd(atoms, intvl=0.3, thetas=[0, 90]). The DiffractGPT paper states a 180-point grid at 0.5 degree steps, which differs from intvl=0.3. Kamal's builders for the paper runs are /data/kchoudh2/DifferentialXRD/runs/dgpt/build_dgpt_data.py and runs/vlm/build_vlm_data.py (closed)."
+      }
+    },
+    "stem": {
+      "name": "Scanning transmission electron microscopy",
+      "materials_in_paper": 3507,
+      "cited_in_tab_inverse": ["choudhary_microscopygpt_2025", "choudhary2023atomvision"],
+      "source_paper": "J. Phys. Chem. Lett. 16, 7028 (2025), doi:10.1021/acs.jpclett.5c01257; J. Chem. Inf. Model. 63, 1708 (2023), doi:10.1021/acs.jcim.2c01533",
+      "signal": "simulated STEM image of a 2D material",
+      "built_from": "C2DB structures, images simulated at build time",
+      "public_pairs_exist": true,
+      "readable_cluster_pairs_exist": false,
+      "sources": [
+        {
+          "label": "Hugging Face: knc6/microscopygpt-c2db-stem",
+          "access": "public",
+          "role": "shipped",
+          "url": "https://huggingface.co/datasets/knc6/microscopygpt-c2db-stem",
+          "files": [
+            {"name": "data/train-00000-of-00001.parquet"},
+            {"name": "data/test-00000-of-00001.parquet"}
+          ],
+          "record_fields": {"id": "string", "image": "image", "question": "string", "answer": "structure text", "messages": "chat-format copy"},
+          "splits": {"train": 3155, "test": 352},
+          "note": "Counts match the paper's table. The structure is stored as text, not as an Atoms object.",
+          "crystal_property_pairs_included": true,
+          "pairs_verified": true,
+          "pairs_basis": "Feature names and split sizes read from the Hugging Face API; rows not inspected."
+        },
+        {
+          "label": "figshare: C2D_AtomsFormat (c2db)",
+          "access": "public",
+          "role": "upstream",
+          "doi": "10.6084/m9.figshare.14812038",
+          "url": "https://doi.org/10.6084/m9.figshare.14812038",
+          "version": "v2",
+          "published": "2021-07-01",
+          "license": "CC BY 4.0",
+          "files": [{"name": "c2db_atoms.json.zip", "size_mb": 5, "download_url": "https://ndownloader.figshare.com/files/28682010"}],
+          "loader": "jarvis.db.figshare.data('c2db')",
+          "crystal_property_pairs_included": false,
+          "pairs_verified": false,
+          "pairs_basis": "Not downloaded. Structures and scalar properties only; no images."
+        },
+        {
+          "label": "figshare: AtomVision data",
+          "access": "public",
+          "role": "upstream",
+          "doi": "10.6084/m9.figshare.16788268",
+          "url": "https://doi.org/10.6084/m9.figshare.16788268",
+          "version": "v2",
+          "published": "2023-02-07",
+          "license": "CC BY 4.0",
+          "files": [
+            {"name": "stem_c2db.zip", "size_mb": 53, "download_url": "https://ndownloader.figshare.com/files/31054516"},
+            {"name": "stem_jv2d.zip", "size_mb": 32, "download_url": "https://ndownloader.figshare.com/files/31054519"},
+            {"name": "stem_2d_image.zip", "size_mb": 233, "download_url": "https://ndownloader.figshare.com/files/39127961"}
+          ],
+          "note": "Whether MicroscopyGPT used these images or re-simulated them is not established.",
+          "crystal_property_pairs_included": null,
+          "pairs_verified": false,
+          "pairs_basis": "Not downloaded. Image archives; whether structures are bundled was not checked."
+        },
+        {
+          "label": "cluster: microscopygpt_jarvisdft_2d (different dataset)",
+          "access": "cluster",
+          "role": "shipped",
+          "path": "/data/ccamp104/repositories/charbench/datasets/hugging_face_source/microscopygpt_jarvisdft_2d",
+          "record_fields": {"id": "string", "image": "image", "messages": "chat with structure text"},
+          "splits": {"train": 992, "test": 111},
+          "note": "JARVIS-DFT 2D set, NOT the C2DB set in the paper's table.",
+          "crystal_property_pairs_included": true,
+          "pairs_verified": true,
+          "pairs_basis": "Feature names read from dataset_info.json."
+        }
+      ],
+      "prompt_constructor": {"path": "/data/kchoudh2/microscopygpt/scripts/build_c2db_stem.py", "access": "closed"}
+    }
+  },
+  "open_questions": [
+    "The text prompt constructors named in Kamal's repro README (IRGPT/build_ir_data.py, RamanGPT/build_raman_data.py, INSGPT/scripts/build_ins_data.py, UVVisGPT/build_uvvis_data.py, NQRGPT/scripts/build_nqr_data.py) are in closed directories, so the exact input file of each is not confirmed. The readable image-dataset constructor, /data/kchoudh2/work/spectragpt/vlm/without_spg/build_spectrum_vlm_real.py, reads jarvisdb_uploads/{ir,raman,dielectric}.json and datasets_build/ins_elasticdb.json.",
+    "Whether the readable cluster copies are identical to the closed jarvisdb_uploads files is unknown. Record counts match the paper for IR, Raman, UV-Vis and INS.",
+    "Publisher pages (Nature, PMC, ACS) blocked automated fetches, so the data-availability statements of the 2018/2020 JARVIS papers and of MicroscopyGPT were not read directly.",
+    "github.com/atomgptlab/spectragpt, named in Kamal's README as the code home, returns 404 to an anonymous request."
+  ]
+}

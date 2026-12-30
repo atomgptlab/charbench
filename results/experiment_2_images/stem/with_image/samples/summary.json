@@ -1,0 +1,30 @@
+{
+    "finished": "2026-12-23T19:19:53+0000",
+    "config_name": "/data/ccamp104/repositories/charbench/results/experiment_3/qwen/vlm_image/stem/formula_signal/config.json",
+    "model_name": "unsloth/Qwen3-VL-8B-Instruct-unsloth-bnb-4bit",
+    "trained_weights": "/data/ccamp104/repositories/charbench/results/experiment_3/qwen/vlm_image/stem/formula_signal/run/lora_model",
+    "dataset": "/data/ccamp104/repositories/charbench/datasets/experiment_3/stem/image/formula_signal",
+    "image_in_prompt": true,
+    "sampling": "do_sample=True, temperature=1.0, top_k=0, top_p=1.0",
+    "seed": 676767,
+    "num_parsed_wanted": 100,
+    "max_outputs": 200,
+    "max_new_tokens": 294,
+    "gen_batch_size": 8,
+    "crashed_batches": 0,
+    "materials_with_too_few_parsed": [],
+    "materials": {
+        "MgCl2-85b63b2e4472_1x1x1_001": {
+            "outputs": 100,
+            "parsed": 100
+        },
+        "PtS2-b4af6c0363a1_1x1x1_001": {
+            "outputs": 100,
+            "parsed": 100
+        },
+        "MoSSe-de7ac5fc6945_1x1x1_001": {
+            "outputs": 100,
+            "parsed": 100
+        }
+    }
+}

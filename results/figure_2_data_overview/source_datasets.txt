@@ -1,0 +1,281 @@
+CRYSTAL-SPECTRUM SOURCE DATASETS FOR CHARACTERIZATIONBENCH
+Compiled 2026-11-26 by Claude (read-only search; nothing was downloaded).
+
+Purpose: locate the structured crystal + full-spectrum files that the Alpaca
+prompt constructors read, as opposed to the Hugging Face Alpaca datasets
+(peak lists only) that the models were fine-tuned on.
+
+How to read this file
+  PUBLIC   = record the authors shipped (figshare / GitHub / Hugging Face).
+  CLUSTER  = copy on the HPC that ccamp104 can read today.
+  CLOSED   = path the build scripts name, but ccamp104 cannot read.
+  "checked" notes say exactly what was verified and how.
+
+Verification legend
+  [jq]   opened on the cluster with jq: record count, field names, vector length.
+  [api]  figshare / GitHub / Hugging Face public API: title, DOI, date, license,
+         file names and sizes. File contents were NOT downloaded or inspected.
+  [src]  stated in Kamal's scripts or notes; not independently checked.
+
+
+==============================================================================
+SUMMARY
+==============================================================================
+modality  materials  shipped crystal-spectrum file            cluster copy
+--------  ---------  ---------------------------------------  ------------
+IR            4,805  figshare 10.6084/m9.figshare.33325287    yes
+Raman         5,074  figshare 10.6084/m9.figshare.33325290    yes
+UV-Vis        7,056  GitHub jarvis_leaderboard (spectra only) yes
+INS          14,244  none found (upstream: figshare 14745327) yes
+NQR          10,962  none (derived from dft_3d "efg" field)   no (rebuildable)
+XRD          82,526  none (simulated from dft_3d structures)  no (rebuildable)
+STEM          3,507  HF knc6/microscopygpt-c2db-stem (images) different set
+
+"materials" = Total row of Table tab:splits in paper/main.tex.
+
+
+==============================================================================
+1. IR  (infrared)
+==============================================================================
+Cited in tab:inverse : choudhary2020dfptir
+                       npj Comput. Mater. 6, 64 (2020), doi 10.1038/s41524-020-0337-2
+Spectrum             : 200 bins, 0-2000 cm^-1, Lorentzian FWHM 12 cm^-1,
+                       non-negative, unit-max normalised [src]
+Built from           : JARVIS-DFT XML <ir_intensity> per-mode peaks [src]
+
+PUBLIC  figshare "ALIGNN2 dataset: ir_alignn"   [api]
+  DOI       : https://doi.org/10.6084/m9.figshare.33325287  (v2, 2026-08-25, CC BY 4.0)
+  file      : ir_id_prop.json.zip (3 MB)
+              https://ndownloader.figshare.com/files/67810092
+  also      : ir_alignn.zip (3 MB)
+              https://ndownloader.figshare.com/files/67810050
+  loader    : jarvis.db.figshare.data("ir_alignn")
+              key exists only on the develop branch of github.com/atomgptlab/jarvis;
+              it is NOT in the installed jarvis-tools 2026.6.12.
+
+PUBLIC  GitHub jarvis_leaderboard benchmark (spectra + split, no structures)  [api]
+  repo/path : github.com/atomgptlab/jarvis_leaderboard (branch main)
+              jarvis_leaderboard/benchmarks/AI/Spectra/irdb_ir.json.zip (1.9 MB)
+  format    : {"train": {jid: "v;v;..."}, "val": {...}, "test": {...}} [src]
+
+CLUSTER  [jq]
+  /data/kchoudh2/extra_smooth/prebuilt/ir_id_prop.json
+      13.8 MB, list of 4,805 records {jid, atoms, target[200]}
+      Same file name as the figshare file; not byte-compared.
+  /data/kchoudh2/work/alignn2026/datasets_build/irdb.json
+      13.8 MB, list of 4,805 records {jid, atoms, ir[200]}
+
+CLOSED
+  /data/kchoudh2/work/jarvisdb_uploads/ir.json   (key "ir"; read by the VLM builder)
+  /data/kchoudh2/IRGPT/build_ir_data.py          (text prompt constructor)
+
+
+==============================================================================
+2. RAMAN
+==============================================================================
+Cited in tab:inverse : choudhary2020dfptir, abel_ramangpt_2026 (arXiv:2606.03764)
+Spectrum             : 200 bins, 50-1000 cm^-1, unit-max normalised
+Upstream             : Computational Raman Database (Bagheri & Komsa,
+                       Sci. Data 10, 80 (2023), doi 10.1038/s41597-023-01988-5),
+                       5,099 materials, Materials Project ids
+
+PUBLIC  figshare "ALIGNN2 dataset: raman_alignn"   [api]
+  DOI       : https://doi.org/10.6084/m9.figshare.33325290  (v2, 2026-08-25, CC BY 4.0)
+  file      : raman_id_prop.json.zip (10 MB)
+              https://ndownloader.figshare.com/files/67810095
+  also      : raman_alignn.zip (10 MB)
+              https://ndownloader.figshare.com/files/67810053
+  loader    : data("raman_alignn")  (develop branch of atomgptlab/jarvis only)
+
+PUBLIC  figshare "Computational Raman Database data"  (upstream, pre-binning)  [api]
+  DOI       : https://doi.org/10.6084/m9.figshare.29458907  (v1, 2025-07-02, CC BY 4.0)
+  file      : ramandb.json.zip (13 MB)
+              https://ndownloader.figshare.com/files/55928318
+  loader    : data("ramandb")  (in installed jarvis-tools)
+
+PUBLIC  Hugging Face knc6/ramangpt_dft   [api]
+  https://huggingface.co/datasets/knc6/ramangpt_dft
+  config "forward": fields {id, formula, poscar, raman}; 4,073 / 509 / 509
+  raw/forward_alignn_data.tar.gz, raw/ids_train_val_test.json
+  (config "inverse" is the Alpaca set: 4,574 / 508)
+  Note: forward config totals 5,091, not the 5,074 used in the paper.
+
+CLUSTER  [jq]
+  /data/kchoudh2/extra_smooth/prebuilt/raman_id_prop.json
+      27.9 MB, list of 5,074 records {jid, atoms, target[200]}; jid = "mp-..."
+      Same file name as the figshare file; not byte-compared.
+
+CLOSED
+  /data/kchoudh2/work/jarvisdb_uploads/raman.json   (key "raman_intensity")
+  /data/kchoudh2/RamanGPT/build_raman_data.py
+
+
+==============================================================================
+3. UV-VIS  (TBmBJ dielectric function, imaginary part, xx)
+==============================================================================
+Cited in tab:inverse : choudhary2020dfptir
+Actual source paper  : choudhary2018optoelec
+                       Sci. Data 5, 180082 (2018), doi 10.1038/sdata.2018.82
+Spectrum             : 300 bins, 0-15 eV (0.05 eV step); only mbj_bandgap >= 0.05 eV [src]
+Dataset name         : "mbjdiel" [src]
+
+PUBLIC  GitHub jarvis_leaderboard benchmark (spectra + split, no structures)  [api]
+  repo/path : github.com/atomgptlab/jarvis_leaderboard (branch main)
+              jarvis_leaderboard/benchmarks/AI/Spectra/mbjdiel_dielectric.json.zip (4.2 MB)
+  format    : {"train": {jid: "v;v;..."}, "val": {...}, "test": {...}} [src]
+  structures: join on jid to data("dft_3d") (see section 5) [src]
+
+PUBLIC  figshare: no crystal-spectrum record found.
+  Searched the figshare API for "mbjdiel" and "TBmBJ dielectric function": no hits.
+  "ALIGNN2 dataset: multitask_eps" (10.6084/m9.figshare.33325281) is the scalar
+  dielectric-constant set, not this spectrum.
+  Kamal's script uploads mbjdiel.json.zip to figshare project 100325 as a draft [src];
+  it is not in that project's public listing.
+
+CLUSTER  [jq]
+  /data/kchoudh2/extra_smooth/prebuilt/diel_id_prop.json
+      27.8 MB, list of 7,056 records {jid, atoms, target[300]}
+
+CLOSED
+  /data/kchoudh2/work/jarvisdb_uploads/dielectric.json   (key "dielectric")
+  /data/kchoudh2/work/alignn2026/diel_train/mbjdiel.json
+  /data/kchoudh2/UVVisGPT/build_uvvis_data.py
+
+
+==============================================================================
+4. INS  (inelastic neutron scattering)
+==============================================================================
+Cited in tab:inverse : choudhary2020dfptir, choudhary2018elastic
+                       (Phys. Rev. B 98, 014107 (2018)), alignn2026 (arXiv:2609.19487)
+Spectrum             : 200 bins, 0-1000 cm^-1 [src]
+Built from           : "pdos_elast" field of the JARVIS edos_pdos dataset [src]
+Caveat               : Kamal's notes call this a plain phonon-DOS proxy for INS.
+                       The neutron-weighted rebuild (euphonic, slurm job 955)
+                       timed out. The paper says "neutron-weighted phonon DOS".
+
+PUBLIC  no shipped INS crystal-spectrum file found.
+  Searched the figshare API for "ins_elasticdb" and "inelastic neutron JARVIS": no hits.
+  "ALIGNN2 dataset: pdos_alignn" (10.6084/m9.figshare.33325299, pdos.json, 14 MB)
+  is a phonon-DOS set; ALIGNN 2.0 reports it as 4,559 materials, so it is not
+  the 14,244-material INS set.
+
+PUBLIC  upstream: figshare "Electronic and phonon density of states"   [api]
+  DOI       : https://doi.org/10.6084/m9.figshare.14745327  (v3, 2021-08-19, CC BY 4.0)
+  file      : edos-up_pdos-elast_interp-8-18-2021.json.zip (147 MB)
+              https://ndownloader.figshare.com/files/29216859
+  loader    : data("edos_pdos")  (in installed jarvis-tools)
+
+CLUSTER  [jq]
+  /data/kchoudh2/work/alignn2026/datasets_build/ins_elasticdb.json
+      45.8 MB, list of 14,244 records {jid, atoms, ins_dos[200]}
+      This exact path is what the VLM builder reads for INS.
+
+CLOSED
+  /data/kchoudh2/INSGPT/scripts/build_ins_data.py
+
+
+==============================================================================
+5. NQR  (nuclear quadrupole resonance)
+==============================================================================
+Cited in tab:inverse : choudhary2020dfptir, choudhary2020efg
+                       (Sci. Data 7, 362 (2020), doi 10.1038/s41597-020-00707-8)
+Signal               : per-site line list (nucleus, frequency in MHz), not a binned spectrum
+Built from           : "efg" field of JARVIS-DFT dft_3d
+
+PUBLIC  no shipped crystal-NQR file found; it is derived at build time.
+
+PUBLIC  upstream: figshare "JARVIS-DFT 3D dataset (jdft_3d.json)"   [api]
+  DOI       : https://doi.org/10.6084/m9.figshare.6815699  (v11, 2026-05-09, CC BY 4.0)
+  file      : jdft_3d-9-24-2025.json
+              https://ndownloader.figshare.com/files/64391379
+              (the file the installed jarvis-tools 2026.6.12 points to)
+  loader    : data("dft_3d")
+
+Constructor in this repo
+  paper/figures/scripts/build_nqr_data.py
+      reads data("dft_3d"), diagonalises each EFG tensor, writes the splits.
+
+CLUSTER  none readable. The full line lists (top 20 per material) are inside the
+         prompts of datasets/hugging_face_source/nqrgpt_dft_nosg (9,865/548/549).
+
+CLOSED
+  /data/kchoudh2/NQRGPT/data/nqr_split/{train,val,test}.json
+
+
+==============================================================================
+6. XRD  (X-ray diffraction)
+==============================================================================
+Cited in tab:inverse : choudhary2025diffractgpt
+                       J. Phys. Chem. Lett. 16, 2110 (2025), doi 10.1021/acs.jpclett.4c03137
+Signal               : simulated powder pattern, Cu K-alpha, Gaussian-broadened
+
+PUBLIC  no shipped crystal-pattern file found; patterns are simulated from structures.
+  structures: data("dft_3d"), same figshare record as section 5.
+
+Constructor in this repo
+  atomgpt/atomgpt/scripts/diffractgpt/dataset_atomgpt_spectra.py
+      reads data("dft_3d"); smooth_xrd(atoms, intvl=0.3, thetas=[0, 90])
+  The DiffractGPT paper states a 180-point grid at 0.5 degree steps, which
+  differs from intvl=0.3 in this script.
+
+CLUSTER  none stored.
+
+CLOSED
+  /data/kchoudh2/DifferentialXRD/runs/dgpt/build_dgpt_data.py
+  /data/kchoudh2/DifferentialXRD/runs/vlm/build_vlm_data.py
+
+
+==============================================================================
+7. STEM  (scanning transmission electron microscopy)
+==============================================================================
+Cited in tab:inverse : choudhary_microscopygpt_2025
+                       (J. Phys. Chem. Lett. 16, 7028 (2025), doi 10.1021/acs.jpclett.5c01257),
+                       choudhary2023atomvision
+                       (J. Chem. Inf. Model. 63, 1708 (2023), doi 10.1021/acs.jcim.2c01533)
+Signal               : simulated STEM image of a 2D material
+
+PUBLIC  Hugging Face knc6/microscopygpt-c2db-stem   [api]
+  https://huggingface.co/datasets/knc6/microscopygpt-c2db-stem
+  parquet; fields {id, image, question, answer, messages}; 3,155 train / 352 test
+  These counts match the paper's table.
+
+PUBLIC  upstream structures: figshare "C2D_AtomsFormat"   [api]
+  DOI       : https://doi.org/10.6084/m9.figshare.14812038  (v2, 2021-07-01, CC BY 4.0)
+  file      : c2db_atoms.json.zip (5 MB)
+              https://ndownloader.figshare.com/files/28682010
+  loader    : data("c2db")
+
+PUBLIC  related: figshare "AtomVision data"   [api]
+  DOI       : https://doi.org/10.6084/m9.figshare.16788268  (v2, 2023-02-07, CC BY 4.0)
+  files     : stem_c2db.zip (53 MB)  https://ndownloader.figshare.com/files/31054516
+              stem_jv2d.zip (32 MB)  https://ndownloader.figshare.com/files/31054519
+              stem_2d_image.zip (233 MB) https://ndownloader.figshare.com/files/39127961
+  Whether MicroscopyGPT used these images or re-simulated them is not established.
+
+CLUSTER
+  datasets/hugging_face_source/microscopygpt_jarvisdft_2d
+      fields {id, image, messages}; 992 train / 111 test (JARVIS-DFT 2D).
+      This is NOT the C2DB set in the paper's table.
+
+CLOSED
+  /data/kchoudh2/microscopygpt/scripts/build_c2db_stem.py   (gives c2db_stem_build/)
+
+
+==============================================================================
+OPEN QUESTIONS
+==============================================================================
+1. Text prompt constructors. Kamal's repro README names them
+   (IRGPT/build_ir_data.py, RamanGPT/build_raman_data.py,
+   INSGPT/scripts/build_ins_data.py, UVVisGPT/build_uvvis_data.py,
+   NQRGPT/scripts/build_nqr_data.py) but all are in closed directories, so the
+   exact input file of each text constructor is not confirmed. The VLM
+   constructor (/data/kchoudh2/work/spectragpt/vlm/without_spg/
+   build_spectrum_vlm_real.py) is readable and reads
+   jarvisdb_uploads/{ir,raman,dielectric}.json and datasets_build/ins_elasticdb.json.
+2. Whether the readable cluster copies are identical to the closed
+   jarvisdb_uploads files. Record counts match the paper for all four.
+3. Publisher pages (Nature, PMC, ACS) blocked automated fetches. The
+   data-availability statements of the 2018/2020 JARVIS papers and of
+   MicroscopyGPT were not read directly.
+4. github.com/atomgptlab/spectragpt (named in Kamal's README as the code home)
+   returns 404 to an anonymous request, so it is private or not yet created.

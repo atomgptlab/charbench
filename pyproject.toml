@@ -1,0 +1,58 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "charbench"
+version = "1.0.0"
+description = "CharacterizationBench: language models for crystal-structure prediction from simulated characterization data"
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.10"
+authors = [
+    { name = "Charles Rhys Campbell" },
+    { name = "Akshaya Ajith" },
+    { name = "Anuj Waje" },
+    { name = "Jaehyung Lee" },
+    { name = "Kamal Choudhary" },
+]
+dependencies = [
+    # Fine-tuning and inference. Commit 4d7407f (branch experiment-3-vision) contains
+    # the commit d445bc7 used for experiment one, plus the vision and sampling code
+    # used for experiments two and three.
+    "atomgpt @ git+https://github.com/atomgptlab/atomgpt@4d7407f7c8a31795d3762c5b51d114ac4756f64d",
+    # Scoring of the generated structures (match rate, ccRMSD, lattice errors).
+    "atombench @ git+https://github.com/atomgptlab/atombench@324ed9d1d04ed947788a8435b8fc2e7dcfc76ea3",
+    "torch",
+    "transformers==4.51.3",
+    "trl==0.15.2",
+    "peft==0.15.2",
+    "bitsandbytes",
+    "datasets",
+    "huggingface_hub",
+    "jarvis-tools",
+    "pymatgen",
+    "ase",
+    "amd",
+    "numpy",
+    "scipy",
+    "pandas",
+    "matplotlib",
+    "pillow",
+    "scikit-image",
+    "tqdm",
+    "requests",
+]
+
+[project.optional-dependencies]
+# Rendering of the crystal drawings in the figures.
+render = ["ovito"]
+
+[project.urls]
+Homepage = "https://github.com/atomgptlab/charbench"
+Datasets = "https://huggingface.co/datasets/knc6/characterizationbench"
+
+# The repository is a collection of scripts, not an importable package:
+# `pip install -e .` installs only the dependencies.
+[tool.setuptools]
+packages = []

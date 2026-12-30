@@ -1,0 +1,10 @@
+stages:
+  ir:
+    cmd: python make_id_prop_alpaca.py ir
+    deps:
+      - make_id_prop_alpaca.py
+    outs:
+      - ir/data
+
+  # repeat the pattern per modality once it has a row in MODALITIES
+  # (make_id_prop_alpaca.py): xrd, raman, uvvis, nqr, ins, stem
