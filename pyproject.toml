@@ -7,7 +7,7 @@ name = "charbench"
 version = "1.0.0"
 description = "CharacterizationBench: language models for crystal-structure prediction from simulated characterization data"
 readme = "README.md"
-license = { file = "LICENSE" }
+license = { text = "Apache-2.0" }
 requires-python = ">=3.10"
 authors = [
     { name = "Charles Rhys Campbell" },

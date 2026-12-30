@@ -131,4 +131,4 @@ them to your own paths before running.
 
 ## License
 
-Code: [MIT](LICENSE). Datasets: CC BY 4.0 (see the Hugging Face dataset card).
+Code and datasets: [Apache License 2.0](LICENSE).
