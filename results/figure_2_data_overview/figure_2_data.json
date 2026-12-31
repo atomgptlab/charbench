@@ -1,6 +1,6 @@
 {
  "_meta": {
-  "generated": "2026-12-23",
+  "generated": "2026-12-30",
   "made_by": "results/figure_2_data_overview/make_figure_2.py",
   "read_from": "datasets/crystal_pattern_pairs/<modality>.json, all records of every file",
   "binned_signals": "ir, raman, ins, uvvis, edos and xrd: every signal is clipped at 0 and divided by its largest value",

@@ -57,7 +57,7 @@ MODALITIES = [
 BINNED = ["ir", "raman", "ins", "uvvis", "edos", "xrd"]
 
 # How the figure writes the x-axis unit that a dataset file names in metadata.pattern.x_unit.
-UNIT_LABELS = {"cm^-1": "cm$^{-1}$", "eV": "eV", "degrees 2-theta": r"2$\theta$ (deg)"}
+UNIT_LABELS = {"cm^-1": "cm$^{-1}$", "eV": "eV", "degrees 2-theta": "2$\\theta$ (\u00b0)"}
 
 # The heat map of a binned dataset splits the intensity axis (0 to 1) into this many levels.
 INTENSITY_LEVELS = 60

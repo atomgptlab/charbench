@@ -57,9 +57,12 @@ STAGE_TITLES = [
 OPTIONAL = "[optional]"
 INPUT_FIELD = "Experimental input"
 # The prompt of the figure prints the XRD peaks of the example material as "two-theta (relative height)".
-# It prints the first PRINTED_PEAKS peaks that are at least SMALLEST_PEAK high, and then "...".
+# It prints the first PRINTED_PEAKS peaks and then "...".
 PRINTED_PEAKS = 3
-SMALLEST_PEAK = 0.05
+# The XRD peaks of the example material Pa3Hg as its record in the XRD dataset of the benchmark gives them:
+# (two-theta in degrees, relative height). These are the numbers of the sample prompt in the supplement.
+# The figure draws its XRD pattern from them and prints the first PRINTED_PEAKS of them.
+DATASET_XRD_PEAKS = [(33.4, 1.0), (38.8, 0.56), (56.1, 0.37), (66.9, 0.46), (70.3, 0.13), (83.3, 0.07)]
 # The words that stand before the peaks in the text of an XRD prompt of the benchmark. The full text is
 # "Powder XRD pattern, Cu K-alpha, up to 20 tallest peaks, 2-theta 0-90 degrees (intensity, tallest = 1): ...".
 # The figure leaves out the middle part and prints "..." in its place.
@@ -297,8 +300,8 @@ def draw_axes(page, x, y, width, height, x_label, y_label=None):
 def draw_powder_pattern(ax, material, colour):
     """The XRD pattern of the example material of the procedure panel, from 0 to 90 degrees two-theta."""
     x = np.linspace(0, 90, 2000)
-    positions = [peak[0] for peak in material["xrd_peaks"]]
-    heights = [peak[1] for peak in material["xrd_peaks"]]
+    positions = [peak[0] for peak in DATASET_XRD_PEAKS]
+    heights = [peak[1] for peak in DATASET_XRD_PEAKS]
     draw_curve(ax, x, sum_of_lorentzians(positions, heights, x, XRD_HALF_WIDTH), colour)
 
 
@@ -421,7 +424,7 @@ def draw_stage_2(page, x, width, top, material):
     box(page, inner_x, text_bottom, inner_width, text_height, edge, corner=0.6, line=0.4)
     first_line = text_bottom + text_height - 1.5
     write(page, inner_x + 0.9, first_line, "as text", size=SMALL, colour=PURPLE)
-    peaks = [f"{angle:.1f} ({height:.2f})" for angle, height in material["xrd_peaks"] if height >= SMALLEST_PEAK]
+    peaks = [f"{angle} ({height})" for angle, height in DATASET_XRD_PEAKS]
     lines = XRD_TEXT_LINES + [", ".join(peaks[:2]) + ",", ", ".join(peaks[2:PRINTED_PEAKS]) + ", ..."]
     write(page, inner_x + 8.0, first_line, lines[0], size=SMALL, family=MONO)
     for number, line in enumerate(lines[1:], start=1):
